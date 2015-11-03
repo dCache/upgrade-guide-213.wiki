@@ -17,9 +17,12 @@ The most visible change when upgrading is that most configuration properties hav
 `Upgrading directly from versions prior to 2.10 is not officially supported. If you run versions before 2.10, we recommend upgrading to 2.10 first. That is not to say that upgrading directly to 2.10 is not possible, but we have not explicitly tested nor documented such an upgrade path. [-> NEEDS check]`
 
 Downgrading after upgrade is not possible without manual intervention: In particular database schemas have to be rolled back before downgrade. If pools use the Berkeley DB meta data back-end, these need to be converted to the file back-end before downgrading and then back to the Berkeley DB back-end after downgrade.
-# Incompatibilities
+# Relevant changes & Incompatibilities
 * **Java 8** is *required* for running dCache 2.13. Both the **Oracle JDK** and **OpenJDK** are *supported*.
-* The **chimera schema** is *updated* upon upgrade.
+* The **broadcast** service has been dropped and needs to be removed from the layout file.
+* The **dir** service has been dropped and needs to be removed from the layout file.
+* The **loginbroker** service has been dropped and needs to be removed from the layout file.
+* The **dcache import** commands have been removed.
 * The **admin shell** has been *reimplemented* and the user interface has changed.
 * Support for **JMS brokers** (ActiveMQ and OpenMQ) *has been removed*.
 * Support for **Terracotta load balancing** *has been removed*.
@@ -33,10 +36,25 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 # Services
 ## Merged and split services
 ## Removed services
-* The broadcast service has been dropped and needs to be removed from the layout file.
-* The dir service has been dropped and needs to be removed from the layout file.
-* The loginbroker service has been dropped and needs to be removed from the layout file.
-* The dcache import commands have been removed.
+### Login broker service replaced by publish-subscribe messaging
+The loginbroker service is no longer supported. This service acted as a directory service for doors and was used by srm, info, and httpd to find doors. The functionality has been replaced by publish-subscribe messaging.
+
+To control which doors are used by srm, httpd and the info provider, a new tag system has been introduced. Doors may be tagged by setting the *.loginbroker.tags property, and the consuming services may in turn filter doors by those tags. E.g. will only use doors that has one of the tags defined by srm.protocols.tags.
+
+By default, the srm service only uses doors tagged as srm and the info-provider only publishes doors tagged as glue. By default, all doors are tagged as both srm and glue.
+
+As part of this change, both the publishing and consuming services have been extended with several new lb commands. Doors can dynamically change the tags they publish, as well as stop publishing read or write capabilities (thus preventing SRM from using those doors). Similarly, consuming services like srm have been extended with commands to list collected information about doors:
+>     lb disable [-read] [-write]  # suspend publishing capabilities
+>     lb enable [-read] [-write]  # resume publishing capabilities
+>     lb ls [-l] [-protocol=<string>]<...>  # list collected login broker information
+>     lb set tags <tags><...>  # set published tags
+>     lb set threshold <load>  # set threshold load for OOB updates
+>     lb set update <seconds>  # set login broker update frequency
+>     lb update # refresh login broker information
+
+### DCAP directory service is auto instantiated
+The dir service used by DCAP to provide directory listing has been removed. The corresponding cell is now automatically instantiated whenever a DCAP door is created. Upon upgrade, the dir service must be removed from the layout file.
+
 ## Renamed services and properties:
 
 # Configuration
@@ -45,6 +63,7 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 
 # Layout files
 # Databases
+* The **chimera schema** is *updated* upon upgrade.
 ## New defaults for database names and owners
 * The defaults for database names are now such that each logical database is stored separately. Except for Chimera, this means that each RDBMS enabled service uses its own database. The default name is that of the service, e.g. srm stores its data in a database called srm, and the spacemanager service stored its data in a database called spacemanager.
 * The default owner has been changed to dcache for all databases, including Chimera.
