@@ -36,15 +36,6 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 * The dir service has been dropped and needs to be removed from the layout file.
 * The loginbroker service has been dropped and needs to be removed from the layout file.
 * The dcache import commands have been removed.
-
-* Some services (cells) have been removed or changed:
-
-    Broadcast and Login Broker services are replaced by publish-subscribe messaging
-    Dir service used by DCAP has been removed
-    Login broker service replaced by publish-subscribe messaging
-    dcache import has been removed, we should remove it accordingly in the puppet configuration
-    Support for multiple httpd instances in the same machine -> not needed to run different ports
-    SRMSpaceManager not existing anymore, now is only called SpaceManager
 ## Renamed services and properties:
 * **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.* 
 
