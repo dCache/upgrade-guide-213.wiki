@@ -98,4 +98,6 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 >     
 >     alarms.db.name = alarms
 >     alarms.db.user = srmdcache
->     ## Layout files
+
+## Layout files
+
