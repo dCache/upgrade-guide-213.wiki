@@ -41,7 +41,8 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 
 # Configuration
 ## Naming conventions
-* **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.* 
+* **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.*.
+
 # Layout files
 # Databases
 ## New defaults for database names and owners
