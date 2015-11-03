@@ -28,7 +28,8 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 * dCache now defaults to expect a spacemanager service. If not present, several services need to be configured not to expect a spacemanager.
 * The default cell name of the spacemanager service was changed from SrmSpaceManager to SpaceManager.
 * The default database names and owners for all services have changed.
-* The pool Berkeley DB meta data format has changed. No change is required upon upgrading, but downgrading is not possible without explicitly converting the format
+* The pool Berkeley DB meta data format has changed. No change is required upon upgrading, but downgrading is not possible without explicitly converting the format.
+
 # Services
 ## Merged and split services
 ## Removed services
@@ -37,12 +38,63 @@ Downgrading after upgrade is not possible without manual intervention: In partic
 * The loginbroker service has been dropped and needs to be removed from the layout file.
 * The dcache import commands have been removed.
 ## Renamed services and properties:
-* **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.* 
-
 
 # Configuration
 ## Naming conventions
+* **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.* 
 # Layout files
 # Databases
-## Layout files
+## New defaults for database names and owners
+* The defaults for database names are now such that each logical database is stored separately. Except for Chimera, this means that each RDBMS enabled service uses its own database. The default name is that of the service, e.g. srm stores its data in a database called srm, and the spacemanager service stored its data in a database called spacemanager.
+* The default owner has been changed to dcache for all databases, including Chimera.
+* New common configuration properties control the defaults for all databases, but per service overrides are of course possible:
 
+>     #  ---- Default host of RDBMS used by various services.
+>     #
+>     #   Various services need an RDBMS. Each service is recommended to use its
+>     #   own logical database, but these may or may not be hosted in the same RDBMS
+>     #   instance. This setting defines the host of the RDBMS used.
+>     #
+>     dcache.db.host = localhost
+>     
+>     #  ---- Default RDBMS user account by various services.
+>     #
+>     dcache.db.user = dcache
+>     
+>     #  ---- Default password of RDBMS used by various services.
+>     #
+>     dcache.db.password =
+>     
+>     #  ---- Default password file for RDBMS used by various services.
+>     #
+>     #   Follows the format of the PostgreSQL pgpass file format. Avoids putting
+>     #   the passwords in the dCache configuration files.
+>     #
+>     dcache.db.password.file =
+
+* Upon upgrade, existing sites should update the settings to match the previous setup:
+
+>     srm.db.name = dcache
+>     srm.db.user = srmdcache
+>     
+>     spacemanager.db.name = dcache
+>     spacemanager.db.user = srmdcache
+>     
+>     pinmanager.db.name = dcache
+>     pinmanager.db.user = srmdcache
+>     
+>     transfermanagers.db.name = dcachet
+>     transfermanagers.db.user = srmdcache
+>     
+>     replica.db.name = replicas
+>     replica.db.user = srmdcache
+>     
+>     chimera.db.name = chimerac
+>     chimera.db.user = chimera
+>     
+>     billing.db.name = billing
+>     billing.db.user = srmdcache
+>     
+>     alarms.db.name = alarms
+>     alarms.db.user = srmdcache
+>     ## Layout files
