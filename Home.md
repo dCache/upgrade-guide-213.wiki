@@ -18,10 +18,37 @@ The most visible change when upgrading is that most configuration properties hav
 
 Downgrading after upgrade is not possible without manual intervention: In particular database schemas have to be rolled back before downgrade. If pools use the Berkeley DB meta data back-end, these need to be converted to the file back-end before downgrading and then back to the Berkeley DB back-end after downgrade.
 # Incompatibilities
+* Java 8 is required for running dCache 2.13. Both the Oracle JDK and OpenJDK are supported.
+* The chimera schema is updated upon upgrade.
+* The admin shell has been reimplemented and the user interface has changed.
+* Support for JMS brokers (ActiveMQ and OpenMQ) has been removed.
+* Support for Terracotta load balancing has been removed.
+* The httpd service reads certificates from /etc/grid-security and no longer uses Java Key Store files.
+* pnfsmanager and cleaner services need to be configured according to the presence of a replica or spacemanager service.
+* dCache now defaults to expect a spacemanager service. If not present, several services need to be configured not to expect a spacemanager.
+* The default cell name of the spacemanager service was changed from SrmSpaceManager to SpaceManager.
+* The default database names and owners for all services have changed.
+* The pool Berkeley DB meta data format has changed. No change is required upon upgrading, but downgrading is not possible without explicitly converting the format
 # Services
 ## Merged and split services
 ## Removed services
-## Renamed services
+* The broadcast service has been dropped and needs to be removed from the layout file.
+* The dir service has been dropped and needs to be removed from the layout file.
+* The loginbroker service has been dropped and needs to be removed from the layout file.
+* The dcache import commands have been removed.
+
+* Some services (cells) have been removed or changed:
+
+    Broadcast and Login Broker services are replaced by publish-subscribe messaging
+    Dir service used by DCAP has been removed
+    Login broker service replaced by publish-subscribe messaging
+    dcache import has been removed, we should remove it accordingly in the puppet configuration
+    Support for multiple httpd instances in the same machine -> not needed to run different ports
+    SRMSpaceManager not existing anymore, now is only called SpaceManager
+## Renamed services and properties:
+* **nfs.properties:** nfs.service.loginbroker.* variables have been replaced by nfs.loginbroker.* 
+
+
 # Configuration
 ## Naming conventions
 # Layout files
