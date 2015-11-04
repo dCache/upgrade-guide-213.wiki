@@ -5,7 +5,7 @@
 	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-04T15:51:00.463269024"/>
+	<meta name="changed" content="2015-11-04T15:52:13.752186754"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	<style type="text/css">
@@ -51,7 +51,7 @@ Marc
 	Caubet</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;mcaubet@pic.es&gt;
 	</span></font></font></font>
 	</address>
-	<h1 class="western">About THis document</h1>
+	<h1 class="western">About this Document</h1>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	dCache golden release upgrade guides aim to make migrating between
 	golden releases easier by compiling all important information into a
@@ -71,7 +71,7 @@ Marc
 	commands, or parse the output of shell commands or log files, then
 	you should expect that these scripts need to be adjusted. This
 	document does not list all those changes.</span></font></font></font></p>
-	<h1 class="western">ABOUT THIS RELEASE</h1>
+	<h1 class="western">About this Release</h1>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">dCache
 	2.13 is the sixth golden (long term support) release of dCache. The
 	release will be supported at least until summer 2017. This is the
