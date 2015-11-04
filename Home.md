@@ -207,6 +207,7 @@ well as a comparison of the old and new commands.</p>
  </tr>
  </tbody>
 </table>
+
 <table align="center" class="table table-condensed table-striped small">
  <caption>Admin shell commands illustrated</caption>
  <thead>
@@ -326,6 +327,7 @@ well as a comparison of the old and new commands.</p>
  </tr>
  </tbody>
 </table>
+
 <table align="center" class="table table-condensed table-striped small">
  <caption>Tricks</caption>
  <thead>
@@ -361,6 +363,7 @@ well as a comparison of the old and new commands.</p>
  </tr>
  </tbody>
 </table>
+
 <table align="center" class="table table-condensed table-striped small">
  <caption>Replacements for legacy commands</caption>
  <thead>
