@@ -1,9 +1,11 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-04T14:59:11.640752086"/>
+	<meta name="changed" content="2015-11-04T15:01:19.686564143"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	<meta name="created" content="00:00:00">
@@ -50,8 +52,8 @@ Gerd
 Paul</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Millar</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;paul.millar@desy.de&gt;<br/>
-Contributor
-	1</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;mail@domain&gt;
+</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Marc
+	Caubet</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;m</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">caubet</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">@</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">pic.es</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&gt;
 	</span></font></font></font>
 	</address>
 	<h1 class="western">About THis document</h1>
