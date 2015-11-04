@@ -1,15 +1,13 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-04T15:01:19.686564143"/>
+	<meta name="changed" content="2015-11-04T15:51:00.463269024"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-	<meta name="created" content="00:00:00">
-	<meta name="changed" content="2015-11-04T14:55:07.221470651">
-	<meta name="created" content="2015-11-04T10:34:35.903253616">
-	<meta name="changed" content="2015-11-04T10:57:11.232151709">
 	<style type="text/css">
 		@page { margin: 0.79in }
 		address { color: #333333; font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 142% }
@@ -32,7 +30,6 @@
 		h4.cjk { font-family: "Poiret One"; font-size: 13pt }
 		h4.ctl { font-family: "Poiret One"; font-size: 13pt }
 		pre { margin-top: 0.1in; margin-bottom: 0.08in; color: #333333; font-family: monospace, monospace }
-		blockquote { color: #333333 }
 		th p { margin-bottom: 0.1in; color: #333333; font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 142% }
 		a:link { color: #428bca; text-decoration: none }
 		code { font-family: monospace, monospace }
@@ -50,8 +47,8 @@ Gerd
 Paul</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Millar</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;paul.millar@desy.de&gt;<br/>
-</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Marc
-	Caubet</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;m</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">caubet</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">@</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">pic.es</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&gt;
+Marc
+	Caubet</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;mcaubet@pic.es&gt;
 	</span></font></font></font>
 	</address>
 	<h1 class="western">About THis document</h1>
@@ -235,156 +232,157 @@ Paul</font></font></font><font color="#656974">
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This</span></font></font></font>
 	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">section
 	describes renamed, collapsed, split, and removed services. A summary
-	of the changes is contained in the following table.</span></font></font></font></p><a name="tab:services"></a>
-	<table width="80%" cellpadding="0" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
-		<col width="79*">
-		<col width="177*">
-		<thead>
-			<tr>
-				<th width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service</font></font></p>
-				</th>
-				<th width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Configuration
-					/ Remark</font></font></p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">admin</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">New
-					admin interface. Add '-s legacy' to use old method.</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">broadcast</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
-					removed</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">loginbroker</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
-					removed</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">dir</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
-					removed</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">httpd</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">JGlobus
-					for TLS. Support for multiple httpd instances.</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">pnfsmanager</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><br/>
+	of the changes is contained in the following table.</span></font></font></font></p><a name="tab:services"></a><center>
+		<table width="80%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
+			<col width="79*">
+			<col width="177*">
+			<thead>
+				<tr>
+					<th width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service</font></font></p>
+					</th>
+					<th width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Configuration
+						/ Remark</font></font></p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>admin</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">New
+						admin interface. Add '-s legacy' to use old method.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>broadcast</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						removed</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>loginbroker</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						removed</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>dir</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						removed</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>httpd</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">JGlobus
+						for TLS. Support for multiple httpd instances.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>pnfsmanager</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><br/>
 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">spacemanager</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><code><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Default
-					dcache.enable.space-reservation=true </font></font></code>
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">srmspacemanager</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">It
-					has been renamed to “spacemanager”</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">acl</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><br/>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>spacemanager</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Default
+						dcache.enable.space-reservation=true </font></font></font></code>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>srmspacemanager</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">It
+						has been renamed to “spacemanager”</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>acl</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><br/>
 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">dummy-prestager</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><br/>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>dummy-prestager</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><br/>
 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">webadmin</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><br/>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>webadmin</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><br/>
 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">hopping</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><br/>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>hopping</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><br/>
 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">srm-loginbroker</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">srm-loginbroker
-					can be removed from the layout</font></font></p>
-				</td>
-			</tr>
-			<tr>
-				<td width="31%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">gsi-pam</font></font></p>
-				</td>
-				<td width="69%" style="border: none; padding: 0in">
-					<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">most
-					likely you can drop this service from the layout</font></font></p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>srm-loginbroker</i></font></font></p>
+					</td>
+					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">srm-loginbroker
+						can be removed from the layout</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="31%" style="border: none; padding: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>gsi-pam</i></font></font></p>
+					</td>
+					<td width="69%" style="border: none; padding: 0in">
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">most
+						likely you can drop this service from the layout</font></font></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<h2 class="western"><br/>
 <br/>
 
@@ -468,96 +466,48 @@ Paul</font></font></font><font color="#656974">
 	defined in the d</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cache.properties</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">as
 	follows:</span></font></font></font></p>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	---- Topic for loginbroker update</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	Doors periodically publish information about themselves on this
-	topic, and other</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	services subscribe to this topic to discover doors.</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">dcache.loginbroker.update-topic
-	= LoginBrokerTopic</font></font></blockquote>
-	<blockquote><br/>
-<br/>
+	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># ---- Topic for loginbroker update</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># Doors periodically publish information about themselves on this topic, and other</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># services subscribe to this topic to discover doors.</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.loginbroker.update-topic = LoginBrokerTopic</span></font></font></font></code>
 
-	</blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	---- Topic for requesting loginbroker updates</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	Doors that publish loginbroker information subscribe to this topic
-	to receive</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	update requests. Services that want to discover doors on demand
-	publish a request</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	on this topic.</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">dcache.loginbroker.request-topic
-	= LoginBrokerRequestTopic</font></font></blockquote>
-	<blockquote><br/>
-<br/>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># ---- Topic for requesting loginbroker updates</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># Doors that publish loginbroker information subscribe to this topic to receive</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># update requests. Services that want to discover doors on demand publish a request</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># on this topic.</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.loginbroker.request-topic = LoginBrokerRequestTopic</span></font></font></font></code>
 
-	</blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	---- Tags doors will publish</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	Tags allow subscribers of loginbroker information to filter doors.
-	The tags are</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	published as part of the information sent to the loginbroker topic,
-	and collected</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	by subscribers such as the info service. Typical use cases are to
-	restrict the</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	doors that are used by srm or published by the info-provider. See
-	srm.protocols.tags</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	for further details.</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">dcache.loginbroker.tags
-	= glue,srm</font></font></blockquote>
-	<blockquote><br/>
-<br/>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># ---- Tags doors will publish</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># Tags allow subscribers of loginbroker information to filter doors. The tags are</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># published as part of the information sent to the loginbroker topic, and collected</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># by subscribers such as the info service. Typical use cases are to restrict the</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># doors that are used by srm or published by the info-provider. See srm.protocols.tags</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># for further details.</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.loginbroker.tags = glue,srm</span></font></font></font></code>
 
-	</blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	---- How often a door publishes loginbroker information</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	The time between two regular loginbroker updates.</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">dcache.loginbroker.update-period
-	= 5</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">(one-of?MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS)dcache.loginbroker.update-period.unit
-	= SECONDS</font></font></blockquote>
-	<blockquote><br/>
-<br/>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># ---- How often a door publishes loginbroker information</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># The time between two regular loginbroker updates.</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.loginbroker.update-period = 5</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>(one-of?MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS)dcache.loginbroker.update-period.unit = SECONDS</span></font></font></font></code>
 
-	</blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	---- Threshold for load changes in a door to trigger loginbroker
-	updates</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	The loginbroker information published by doors contains information
-	about</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	the current load of a door. If the load changes rapidly, then a</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	door may updates its registration before the next scheduled update</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	time. This parameter specifies the fraction of the load that</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#
-	triggers an update.</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">#</font></font></blockquote>
-	<blockquote><font face="Courier New, monospace"><font size="1" style="font-size: 8pt">dcache.loginbroker.update-threshold
-	= 0.1</font></font></blockquote>
-	<h3 class="western">Dir service</h3>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># ---- Threshold for load changes in a door to trigger loginbroker updates</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># The loginbroker information published by doors contains information about</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># the current load of a door. If the load changes rapidly, then a</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># door may updates its registration before the next scheduled update</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># time. This parameter specifies the fraction of the load that</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code># triggers an update.</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.loginbroker.update-threshold = 0.1</span></font></font></font></code></pre><h3 class="western">
+	Dir service</h3>
 	<h4 class="western">dir service removed → DCAP directory service
 	is auto instantiated</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
@@ -661,599 +611,798 @@ Paul</font></font></font><font color="#656974">
 	<p align="left" style="margin-bottom: 0in"><br/>
 
 	</p>
-	<p align="left" style="margin-bottom: 0in">Cell address wildcards</p>
-	<table width="603" cellpadding="0" cellspacing="0">
-		<col width="182">
-		<col width="420">
-		<thead>
-			<tr>
-				<th width="182" style="border: none; padding: 0in">
-					<p>Pattern</p>
-				</th>
-				<th width="420" style="border: none; padding: 0in">
-					<p>Meaning</p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>cell@domain</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Fully qualified cell address.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>cell</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Well known cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>GLOB@domain</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>All cells matching GLOB in domain.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>cell@GLOB</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>All cells called cell in any domain matching GLOB.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>cell@</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Short for cell@*, i.e. any cell called cell in any domain.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>@domain</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Short for *@domain, i.e. any cell in the domain called
-					domain. 
-					</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>@</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Short for *@*, i.e. any cell in the entire system.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="182" style="border: none; padding: 0in">
-					<p>*@domain1:cell@domain2</p>
-				</td>
-				<td width="420" style="border: none; padding: 0in">
-					<p>Source routed cell path. The asterix is not a wildcard!</p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<p align="center" style="margin-bottom: 0in">Cell address wildcards</p>
+	<p align="center" style="margin-bottom: 0in"><br/>
+
+	</p>
+	<center>
+		<table width="45%" cellpadding="2" cellspacing="0">
+			<col width="78*">
+			<col width="178*">
+			<thead>
+				<tr>
+					<th width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Pattern</p>
+					</th>
+					<th width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Meaning</p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">cell@domain</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Fully qualified cell address.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">cell</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Well known cell.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">GLOB@domain</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">All cells matching GLOB in domain.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">cell@GLOB</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">All cells called cell in any domain matching
+						GLOB.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">cell@</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Short for cell@*, i.e. any cell called cell in
+						any domain.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">@domain</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Short for *@domain, i.e. any cell in the domain
+						called domain. 
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace">@</font></p>
+					</td>
+					<td width="70%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left">Short for *@*, i.e. any cell in the entire
+						system.</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="30%" style="border: none; padding: 0in">
+						<p align="left"><font face="Courier New, monospace">*@domain1:cell@domain2</font></p>
+					</td>
+					<td width="70%" style="border: none; padding: 0in">
+						<p align="left">Source routed cell path. The asterix is not a
+						wildcard!</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<p align="left" style="margin-bottom: 0in"><br/>
 
 	</p>
-	<p align="left" style="margin-bottom: 0in">Admin shell commands
+	<p align="center" style="margin-bottom: 0in">Admin shell commands
 	illustrated</p>
-	<table width="638" cellpadding="0" cellspacing="0">
-		<col width="144">
-		<col width="493">
-		<thead>
-			<tr>
-				<th width="144" style="border: none; padding: 0in">
-					<p>Command</p>
-				</th>
-				<th width="493" style="border: none; padding: 0in">
-					<p>Meaning</p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\?</code></p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Show a summary of shell commands.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\?</code> CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Show help of shell command CMD.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\h</code></p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Show a summary of commands of connected cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\h</code> CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Show help of command CMD of connected cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\c</code> CELL</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Connect to well-known cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\c</code> CELL@DOMAIN</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Connect to fully qualified cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\c</code> CELL USER</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Connect to cell as user.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\l</code></p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>List all well-known cells and cells local to the currently
-					connected domain.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\l</code> GLOB</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>List all cells matching the cell wildcard.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\q</code></p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Quit shell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\s</code> CELL CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to cell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\s</code> CELL1,CELL2 CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to cell1 and cell2.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\s</code> GLOB CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to all cells matching the cell wildcard.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\sn</code> CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to pnfs manager (name space).</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\sp</code> CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to pool manager.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\sl</code> PATH CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to all pools containing the file described by PATH.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="144" style="border: none; padding: 0in">
-					<p><code>\sl</code> PNFSID CMD</p>
-				</td>
-				<td width="493" style="border: none; padding: 0in">
-					<p>Send CMD to all pools containing the file described by PATH.</p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<p align="center" style="margin-bottom: 0in"><br/>
+
+	</p>
+	<center>
+		<table width="48%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
+			<col width="58*">
+			<col width="198*">
+			<thead>
+				<tr>
+					<th width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Command</font></font></p>
+					</th>
+					<th width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Meaning</font></font></p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\?</font></font></font></code></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Show
+						a summary of shell commands.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\?</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Show
+						help of shell command CMD.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\h</font></font></font></code></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Show
+						a summary of commands of connected cell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\h</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Show
+						help of command CMD of connected cell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\c</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CELL</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Connect
+						to well-known cell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\c</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CELL@DOMAIN</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Connect
+						to fully qualified cell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\c</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CELL
+						USER</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Connect
+						to cell as user.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\l</font></font></font></code></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">List
+						all well-known cells and cells local to the currently connected
+						domain.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\l</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">GLOB</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">List
+						all cells matching the cell wildcard.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\q</font></font></font></code></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Quit
+						shell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\s</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CELL
+						CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to cell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\s</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CELL1,CELL2
+						CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to cell1 and cell2.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\s</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">GLOB
+						CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to all cells matching the cell wildcard.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sn</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to pnfs manager (name space).</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sp</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to pool manager.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sl</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">PATH
+						CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to all pools containing the file described by PATH.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="23%" style="border: none; padding: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sl</font></font></font></code><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">PNFSID
+						CMD</font></font></font></p>
+					</td>
+					<td width="77%" style="border: none; padding: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Send
+						CMD to all pools containing the file described by PATH.</font></font></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<p align="left" style="margin-bottom: 0in"><br/>
 
 	</p>
-	<p align="left" style="margin-bottom: 0in">Keyboard shortcuts</p>
-	<table width="286" cellpadding="0" cellspacing="0">
-		<col width="34">
-		<col width="251">
-		<thead>
-			<tr>
-				<th width="34" style="border: none; padding: 0in">
-					<p>Key</p>
-				</th>
-				<th width="251" style="border: none; padding: 0in">
-					<p>Meaning</p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="34" style="border: none; padding: 0in">
-					<p>^C</p>
-				</td>
-				<td width="251" style="border: none; padding: 0in">
-					<p>Interrupt currently running command.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="34" style="border: none; padding: 0in">
-					<p>^D</p>
-				</td>
-				<td width="251" style="border: none; padding: 0in">
-					<p>Quit shell.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="34" style="border: none; padding: 0in">
-					<p>^R</p>
-				</td>
-				<td width="251" style="border: none; padding: 0in">
-					<p>Search history.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="34" style="border: none; padding: 0in">
-					<p>TAB</p>
-				</td>
-				<td width="251" style="border: none; padding: 0in">
-					<p>Complete command or argument.</p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<p align="center" style="margin-bottom: 0in">Keyboard shortcuts</p>
+	<p align="center" style="margin-bottom: 0in"><br/>
+
+	</p>
+	<center>
+		<table width="21%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
+			<col width="31*">
+			<col width="225*">
+			<thead>
+				<tr>
+					<th width="12%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Key</font></font></p>
+					</th>
+					<th width="88%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Meaning</font></font></p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="12%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">^C</font></font></p>
+					</td>
+					<td width="88%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Interrupt
+						currently running command.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="12%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">^D</font></font></p>
+					</td>
+					<td width="88%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Quit
+						shell.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="12%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">^R</font></font></p>
+					</td>
+					<td width="88%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Search
+						history.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="12%" style="border: none; padding: 0in">
+						<p align="left"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">TAB</font></font></p>
+					</td>
+					<td width="88%" style="border: none; padding: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Complete
+						command or argument.</font></font></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<p align="left" style="margin-bottom: 0in"><br/>
 
 	</p>
-	<p align="left" style="margin-bottom: 0in">Tricks</p>
-	<table width="796" cellpadding="0" cellspacing="0">
-		<col width="408">
-		<col width="387">
-		<thead>
-			<tr>
-				<th width="408" style="border: none; padding: 0in">
-					<p>Command</p>
-				</th>
-				<th width="387" style="border: none; padding: 0in">
-					<p>What it does</p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\s System@ kill System</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>Restart all domains.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\sl /path/to/file rep ls $1</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>List all replicas of the file.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\sl /path/to/file rep rm $1</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>Remove all removable replicas of the file.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\sl /path/to/file rep set sticky -o=me -l=60000 $1</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>Add a 60s sticky bit owner by me to all replicas of the file.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\sn cacheinfoof /path/to/file</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>Get cache locations of the file.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="408" style="border: none; padding: 0in">
-					<p><code>\sn cacheinfoof /path/to/file</code></p>
-				</td>
-				<td width="387" style="border: none; padding: 0in">
-					<p>Get cache locations of the file.</p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<p align="center" style="margin-bottom: 0in">Tricks</p>
+	<p align="center" style="margin-bottom: 0in"><br/>
+
+	</p>
+	<center>
+		<table width="59%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
+			<col width="131*">
+			<col width="125*">
+			<thead>
+				<tr>
+					<th width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Command</font></font></p>
+					</th>
+					<th width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">What
+						it does</font></font></p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\s
+						System@ kill System</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Restart
+						all domains.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sl
+						/path/to/file rep ls $1</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">List
+						all replicas of the file.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sl
+						/path/to/file rep rm $1</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Remove
+						all removable replicas of the file.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sl
+						/path/to/file rep set sticky -o=me -l=60000 $1</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Add
+						a 60s sticky bit owner by me to all replicas of the file.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="51%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sn
+						cacheinfoof /path/to/file</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Get
+						cache locations of the file.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="51%" style="border: none; padding: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">\sn
+						cacheinfoof /path/to/file</font></font></font></code></p>
+					</td>
+					<td width="49%" style="border: none; padding: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Get
+						cache locations of the file.</font></font></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<p align="left" style="margin-bottom: 0in"><br/>
 
 	</p>
-	<p align="left" style="margin-bottom: 0in">Replacements for legacy
+	<p align="center" style="margin-bottom: 0in">Replacements for legacy
 	commands</p>
-	<table width="1132" cellpadding="0" cellspacing="0">
-		<col width="449">
-		<col width="380">
-		<col width="302">
-		<thead>
-			<tr>
-				<th width="449" style="border: none; padding: 0in">
-					<p>Old</p>
-				</th>
-				<th width="380" style="border: none; padding: 0in">
-					<p>New</p>
-				</th>
-				<th width="302" style="border: none; padding: 0in">
-					<p>Remark</p>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>flags ls</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sn flags ls</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>Output format is different.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>flags remove</code> <em>file</em> <em>key</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sn flags remove</code> <em>file</em> -<em>key</em> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>flags set</code> <em>file</em> <em>key</em> <em>value</em>
-										</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sn flags set</code> <em>file</em> -<em>key</em>=<em>value</em>
-										</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>getpoolbylink</code></p>
-				</td>
-				<td width="380" style="border: none; padding: 0in"></td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>modify poolmode enable</code> <em>pool</em>[,<em>pool</em>?]</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>pool</em>,[<em>pool</em>?] <code>pool
-					enable</code> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>modify poolmode disable</code> <em>pool</em>[,<em>pool</em>?][<em>code</em>
-					[<em>message</em>]] [<em>options</em>]</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>pool</em>,[<em>pool</em>?] <code>pool
-					disable</code> [<em>code</em> [<em>message</em>]][<em>options</em>]</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>p2p</code> <em>pnfsid</em> <em>source</em> <em>target</em>
-										</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>source</em> <code>migration cache
-					-pnfsid=</code><em>pnfsid</em> <em>target</em> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>p2p</code> <em>pnfsid</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sp replicate</code> <em>pnfsid</em> localhost</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>The new form is non-blocking.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>pnfs map</code> <em>path</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sn pnfsidof</code> <em>path</em> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>quota query</code></p>
-				</td>
-				<td width="380" style="border: none; padding: 0in"></td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>repinfoof</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sl</code> <em>file</em> <code>rep ls $1</code> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>Output format is different.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>set deletable</code> <em>pnfsid</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sn flags set</code> <em>pnfsid</em> <code>-d=true</code><br/>
-<code>\sl</code>
-					<em>pnfsid</em> <code>ret set cached $1</code> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>Note that neither form touches the sticky bit.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>set sticky</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sl</code> <em>file</em> <code>rep set sticky $1 on</code>
-										</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>set sticky</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
-										</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>pool</em> <code>rep set sticky</code>
-					<em>pnfsid</em> on</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>No equivalent command when using path.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>set unsticky</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sl</code> <em>file</em> <code>rep set sticky $1 off</code>
-										</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>set unsticky</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
-										</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>pool</em> <code>rep set sticky</code>
-					<em>pnfsid</em> off</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>No equivalent command when using path.</p>
-				</td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>uncache</code> <em>file</em> 
-					</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\sl</code> <em>file</em> <code>rep rm -force $1</code> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in"></td>
-			</tr>
-			<tr>
-				<td width="449" style="border: none; padding: 0in">
-					<p><code>uncache</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
-										</p>
-				</td>
-				<td width="380" style="border: none; padding: 0in">
-					<p><code>\s</code> <em>pool</em> <code>rep rm -force</code>
-					<em>pnfsid</em> 
-					</p>
-				</td>
-				<td width="302" style="border: none; padding: 0in">
-					<p>No equivalent command when using path.</p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<p align="center" style="margin-bottom: 0in"><br/>
+
+	</p>
+	<center>
+		<table width="84%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
+			<col width="102*">
+			<col width="86*">
+			<col width="68*">
+			<thead>
+				<tr>
+					<th width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Old</font></font></p>
+					</th>
+					<th width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</th>
+					<th width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Remark</font></font></p>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">flags
+						ls</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Output
+						format is different.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">flags
+						remove</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">key</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">flags
+						set</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">key</font></font></font></em><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">value</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">getpoolbylink</font></font></font></code></p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">modify
+						poolmode enable</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">[,</font></font></font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">?]</font></font></font></p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">modify
+						poolmode disable</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">[,</font></font></font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">?][</font></font></font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">code</font></font></font></em><font color="#333333">
+						</font><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">[</font></font></font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">message</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">]]
+						[</font></font></font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">options</font></font></font></em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">]</font></font></font></p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">p2p</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">source</font></font></font></em><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">target</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">p2p</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">The
+						new form is non-blocking.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfs
+						map</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">path</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">quota
+						query</font></font></font></code></p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">repinfoof</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Output
+						format is different.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">set
+						deletable</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Note
+						that neither form touches the sticky bit.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">set
+						sticky</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">set
+						sticky</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">-target=</font></font></font></code><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">No
+						equivalent command when using path.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">set
+						unsticky</font></font></font></code><font color="#333333"> </font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">set
+						unsticky</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">-target=</font></font></font></code><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">No
+						equivalent command when using path.</font></font></p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">uncache</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">file</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" style="border: none; padding: 0in">
+						<p align="left"><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">uncache</font></font></font></code><font color="#333333">
+						</font><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pnfsid</font></font></font></em><font color="#333333">
+						</font><code><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">-target=</font></font></font></code><em><font color="#333333"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt">pool</font></font></font></em><font color="#333333">
+						</font>
+						</p>
+					</td>
+					<td width="34%" style="border: none; padding: 0in">
+						<p align="left"><br/>
+
+						</p>
+					</td>
+					<td width="27%" style="border: none; padding: 0in">
+						<p align="left"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">No
+						equivalent command when using path.</font></font></p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</center>
 	<h4 class="western"><a name="adminshellprovidesbetterscriptingsupport"></a>
 	Admin shell provides better scripting support</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
