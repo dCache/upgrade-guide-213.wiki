@@ -119,4 +119,406 @@ The dir service used by DCAP to provide directory listing has been removed. The 
 >     alarms.db.user = srmdcache
 
 ## Layout files
+<h4 id="adminshellgotmajorfacelift">Admin shell got major face lift</h4>
 
+<p>The admin shell has been reworked entirely. We have taken several
+design cues from the PostgreSQL shell,l <code>psql</code>, that most dCache admins
+are familiar with.</p>
+
+<p>Most notably, the command set is syntactically divided into built-in
+commands affecting the shell itself and commands sent to connected
+dCache cells. The former are all prefixed with a backslash while the
+latter are not. This syntactic separation means that the shell
+commands are available at any time, even when connected to a
+cell. E.g. the <code>cd</code> command got replaced by <code>\c</code>, allowing one to
+connect to a different cell without first having to disconnect from the
+current cell. Thus there is no need for a <code>..</code> command.</p>
+
+<p>The shell provides built-in help for the shell commands using
+<code>\?</code>. This help is separate from the regular help output of the
+connected cell. The latter is available using the new <code>\h</code> command
+(the classic <code>help</code> command still works, but will not provide color
+highlighting).</p>
+
+<p>All built-in shell commands provide full tab completion, including for
+the arguments. E.g. <code>\c</code> provides tab completion on the cell name; it
+will complete on all well-known cells, all local cells of the domain
+of the connected cell, and on domain names of fully qualified
+addresses.</p>
+
+<p>The new <code>\l</code> command lists cells. By default it lists well known cells
+and cells of the domain of the connected cell. Wildcards for fully
+qualified addresses however match all cells, e.g. <code>\l p*@*</code> lists all
+cells starting with the letter <em>p</em> (<code>\l p*@</code> is a shorthand for the
+same); and <code>\l *@fooBar</code> lists all cells of domain <code>fooBar</code> (with the
+shorthand <code>\l @fooBar</code>).</p>
+
+<p>As part of the face lift, both the shell prompt and the welcome message
+got updated. The prompt is partially configurable using the new
+<code>admin.prompt</code> property.</p>
+
+<p>The old shell provided several utility commands at the “root”
+level. These commands are no longer supported, but most of them can be
+mimicked using some of the new commands introduced.</p>
+
+<p>We provide a brief summary of the new commands in the tables below, as
+well as a comparison of the old and new commands.</p>
+
+<table align="center" class="table table-condensed table-striped small">
+ <caption>Cell address wildcards</caption>
+ <thead>
+ <tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>cell@domain</td>
+ <td>Fully qualified cell address.</td>
+ </tr>
+ <tr>
+ <td>cell</td>
+ <td>Well known cell.</td>
+ </tr>
+ <tr>
+ <td>GLOB@domain</td>
+ <td>All cells matching GLOB in domain.</td>
+ </tr>
+ <tr>
+ <td>cell@GLOB</td>
+ <td>All cells called cell in any domain matching GLOB.</td>
+ </tr>
+ <tr>
+ <td>cell@</td>
+ <td>Short for cell@*, i.e. any cell called cell in any domain.</td>
+ </tr>
+ <tr>
+ <td>@domain</td>
+ <td>Short for *@domain, i.e. any cell in the domain called domain. </td>
+ </tr>
+ <tr>
+ <td>@</td>
+ <td>Short for *@*, i.e. any cell in the entire system.</td>
+ </tr>
+ <tr>
+ <td>*@domain1:cell@domain2</td>
+ <td>Source routed cell path. The asterix is not a wildcard!</td>
+ </tr>
+ </tbody>
+</table>
+<table align="center" class="table table-condensed table-striped small">
+ <caption>Admin shell commands illustrated</caption>
+ <thead>
+ <tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><code>\?</code></td>
+ <td>Show a summary of shell commands.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\?</code> CMD</td>
+ <td>Show help of shell command CMD.</td>
+ </tr>
+ <tr>
+ <td><code>\h</code></td>
+ <td>Show a summary of commands of connected cell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\h</code> CMD</td>
+ <td>Show help of command CMD of connected cell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\c</code> CELL</td>
+ <td>Connect to well-known cell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\c</code> CELL@DOMAIN</td>
+ <td>Connect to fully qualified cell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\c</code> CELL USER</td>
+ <td>Connect to cell as user.</td>
+ </tr>
+ <tr>
+ <td><code>\l</code></td>
+ <td>List all well-known cells and cells local to the currently connected domain.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\l</code> GLOB</td>
+ <td>List all cells matching the cell wildcard.</td>
+ </tr>
+ <tr>
+ <td><code>\q</code></td>
+ <td>Quit shell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\s</code> CELL CMD</td>
+ <td>Send CMD to cell.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\s</code> CELL1,CELL2 CMD</td>
+ <td>Send CMD to cell1 and cell2.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\s</code> GLOB CMD</td>
+ <td>Send CMD to all cells matching the cell wildcard.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\sn</code> CMD</td>
+ <td>Send CMD to pnfs manager (name space).</td>
+ </tr>
+ <tr>
+ <td>
+<code>\sp</code> CMD</td>
+ <td>Send CMD to pool manager.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\sl</code> PATH CMD</td>
+ <td>Send CMD to all pools containing the file described by PATH.</td>
+ </tr>
+ <tr>
+ <td>
+<code>\sl</code> PNFSID CMD</td>
+ <td>Send CMD to all pools containing the file described by PATH.</td>
+ </tr>
+ </tbody>
+</table>
+<table align="center" class="table table-condensed table-striped small">
+ <caption>Keyboard shortcuts</caption>
+ <thead>
+ <tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>^C</td>
+ <td>Interrupt currently running command.</td>
+ </tr>
+ <tr>
+ <td>^D</td>
+ <td>Quit shell.</td>
+ </tr>
+ <tr>
+ <td>^R</td>
+ <td>Search history.</td>
+ </tr>
+ <tr>
+ <td>TAB</td>
+ <td>Complete command or argument.</td>
+ </tr>
+ </tbody>
+</table>
+<table align="center" class="table table-condensed table-striped small">
+ <caption>Tricks</caption>
+ <thead>
+ <tr>
+ <th>Command</th>
+ <th>What it does</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><code>\s System@ kill System</code></td>
+ <td>Restart all domains.</td>
+ </tr>
+ <tr>
+ <td><code>\sl /path/to/file rep ls $1</code></td>
+ <td>List all replicas of the file.</td>
+ </tr>
+ <tr>
+ <td><code>\sl /path/to/file rep rm $1</code></td>
+ <td>Remove all removable replicas of the file.</td>
+ </tr>
+ <tr>
+ <td><code>\sl /path/to/file rep set sticky -o=me -l=60000 $1</code></td>
+ <td>Add a 60s sticky bit owner by me to all replicas of the file.</td>
+ </tr>
+ <tr>
+ <td><code>\sn cacheinfoof /path/to/file</code></td>
+ <td>Get cache locations of the file.</td>
+ </tr>
+ <tr>
+ <td><code>\sn cacheinfoof /path/to/file</code></td>
+ <td>Get cache locations of the file.</td>
+ </tr>
+ </tbody>
+</table>
+<table align="center" class="table table-condensed table-striped small">
+ <caption>Replacements for legacy commands</caption>
+ <thead>
+ <tr>
+<th>Old</th>
+<th>New</th>
+<th>Remark</th>
+</tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>
+<code>flags ls</code> <em>file</em>
+</td>
+ <td>
+<code>\sn flags ls</code> <em>file</em>
+</td>
+ <td>Output format is different.</td>
+ </tr>
+ <tr>
+ <td>
+<code>flags remove</code> <em>file</em> <em>key</em>
+</td>
+ <td>
+<code>\sn flags remove</code> <em>file</em> -<em>key</em>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>flags set</code> <em>file</em> <em>key</em> <em>value</em>
+</td>
+ <td>
+<code>\sn flags set</code> <em>file</em> -<em>key</em>=<em>value</em>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td><code>getpoolbylink</code></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>modify poolmode enable</code> <em>pool</em>[,<em>pool</em>…]</td>
+ <td>
+<code>\s</code> <em>pool</em>,[<em>pool</em>…] <code>pool enable</code>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>modify poolmode disable</code> <em>pool</em>[,<em>pool</em>…][<em>code</em> [<em>message</em>]] [<em>options</em>]</td>
+ <td>
+<code>\s</code> <em>pool</em>,[<em>pool</em>…] <code>pool disable</code> [<em>code</em> [<em>message</em>]][<em>options</em>]</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>p2p</code> <em>pnfsid</em> <em>source</em> <em>target</em>
+</td>
+ <td>
+<code>\s</code> <em>source</em> <code>migration cache -pnfsid=</code><em>pnfsid</em> <em>target</em>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>p2p</code> <em>pnfsid</em>
+</td>
+ <td>
+<code>\sp replicate</code> <em>pnfsid</em> localhost</td>
+ <td>The new form is non-blocking.</td>
+ </tr>
+ <tr>
+ <td>
+<code>pnfs map</code> <em>path</em>
+</td>
+ <td>
+<code>\sn pnfsidof</code> <em>path</em>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td><code>quota query</code></td>
+ <td></td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>repinfoof</code> <em>file</em>
+</td>
+ <td>
+<code>\sl</code> <em>file</em> <code>rep ls $1</code>
+</td>
+ <td>Output format is different.</td>
+ </tr>
+ <tr>
+ <td>
+<code>set deletable</code> <em>pnfsid</em>
+</td>
+ <td>
+<code>\sn flags set</code> <em>pnfsid</em> <code>-d=true</code><br>
+ <code>\sl</code> <em>pnfsid</em> <code>ret set cached $1</code>
+</td>
+ <td>Note that neither form touches the sticky bit.</td>
+ </tr>
+ <tr>
+ <td>
+<code>set sticky</code> <em>file</em>
+</td>
+ <td>
+<code>\sl</code> <em>file</em> <code>rep set sticky $1 on</code>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>set sticky</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
+</td>
+ <td>
+<code>\s</code> <em>pool</em> <code>rep set sticky</code> <em>pnfsid</em> on</td>
+ <td>No equivalent command when using path.</td>
+ </tr>
+ <tr>
+ <td>
+<code>set unsticky</code> <em>file</em>
+</td>
+ <td>
+<code>\sl</code> <em>file</em> <code>rep set sticky $1 off</code>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>set unsticky</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
+</td>
+ <td>
+<code>\s</code> <em>pool</em> <code>rep set sticky</code> <em>pnfsid</em> off</td>
+ <td>No equivalent command when using path.</td>
+ </tr>
+ <tr>
+ <td>
+<code>uncache</code> <em>file</em>
+</td>
+ <td>
+<code>\sl</code> <em>file</em> <code>rep rm -force $1</code>
+</td>
+ <td></td>
+ </tr>
+ <tr>
+ <td>
+<code>uncache</code> <em>pnfsid</em> <code>-target=</code><em>pool</em>
+</td>
+ <td>
+<code>\s</code> <em>pool</em> <code>rep rm -force</code> <em>pnfsid</em>
+</td>
+ <td>No equivalent command when using path.</td>
+ </tr>
+ </tbody>
+</table>
