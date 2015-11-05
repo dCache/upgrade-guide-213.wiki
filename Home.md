@@ -1,11 +1,10 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
 	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-05T10:52:14.126509834"/>
+	<meta name="changed" content="2015-11-05T12:11:20.140641848"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	<style type="text/css">
@@ -50,10 +49,10 @@ Gerd
 Paul</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Millar</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;paul.millar@desy.de&gt;<br/>
+</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><b><font color="#656974">Revised
+	edition by: </b></font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974"><br/>
 Marc
-	Caubet</font></font></font><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;mcaubet@pic.es&gt;
-	</span></font></font></font>
-	</address>
+	Caubet &lt;mcaubet@pic.es&gt;</span></font></font></font></address>
 	<h1 class="western">About this Document</h1>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	dCache golden release upgrade guides aim to make migrating between
@@ -66,7 +65,8 @@ Marc
 	the guide aims to collect all information required to upgrade from
 	dCache 2.10 to 2.13, there is information in the release notes not
 	found in this guide. The reader is advised to at least have a brief
-	look at the release notes found at dCache.org.</span></font></font></font></p>
+	look at the release notes found </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">at</span></font></font></font>
+	<a href="http://www.dcache.org/">dCache.org</a>.</p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">There
 	are plenty of changes to configuration properties, default values,
 	log output, admin shell commands, admin shell output, etc. If you
@@ -108,13 +108,12 @@ Marc
 	path. [-&gt; NEEDS check]</span></font></font></font></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Downgrading
 	after upgrade is not possible without manual intervention: In
-	particular database schemas have to be rolled back before downgrade.
-	If pools use the Berkeley DB meta data back-end, these need to be
-	converted to the file back-end before downgrading and then back to
-	the Berkeley DB back-end after downgrade.</span></font></font></font></p>
+	particular database schemas have to be rolled back <i>before</i>
+	downgrade. If pools use the Berkeley DB meta data back-end, these
+	need to be converted to the file back-end <i>before</i> downgrading
+	and then back to the Berkeley DB back-end after downgrade.</span></font></font></font></p>
 	<h1 class="western"><a name="executivesummary"></a>Executive summary</h1>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Highlights
-	from dCache release 2.13:</span></font></font></font></p>
+	<h2 class="western">Highlights from dCache release 2.13:</h2>
 	<ul>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">major
@@ -153,7 +152,7 @@ Marc
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">support
 		for custom HTTP response headers</span></font></font></font></p>
 	</ul>
-	<h1 class="western"><a name="incompatibilities"></a>Incompatibilities</h1>
+	<h2 class="western"><a name="incompatibilities"></a>Incompatibilities</h2>
 	<ul>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Java
@@ -235,17 +234,17 @@ Marc
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This</span></font></font></font>
 	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">section
 	describes renamed, collapsed, split, and removed services. A summary
-	of the changes is contained in the following table.</span></font></font></font></p><a name="tab:services"></a><center>
+	of the changes is contained in the following table.</span></font></font></font></p><a name="tab:services"></a><a name="Table1|table"></a><center>
 		<table width="80%" cellpadding="2" cellspacing="0" style="page-break-before: auto; page-break-after: auto; page-break-inside: auto">
 			<col width="79*">
 			<col width="177*">
 			<thead>
 				<tr>
 					<th width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service</font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Service</font></font></p>
 					</th>
 					<th width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Configuration
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Configuration
 						/ Remark</font></font></p>
 					</th>
 				</tr>
@@ -253,52 +252,52 @@ Marc
 			<tbody>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>admin</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>admin</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">New
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">New
 						admin interface. Add '-s legacy' to use old method.</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>broadcast</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>broadcast</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Service
 						removed</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>loginbroker</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>loginbroker</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Service
 						removed</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>dir</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>dir</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Service
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Service
 						removed</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>httpd</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>httpd</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">JGlobus
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">JGlobus
 						for TLS. Support for multiple httpd instances.</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>pnfsmanager</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>pnfsmanager</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><br/>
@@ -308,26 +307,26 @@ Marc
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>spacemanager</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>spacemanager</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Default
+						<p align="center"><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">Default
 						dcache.enable.space-reservation=true </font></font></font></code>
 						</p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>srmspacemanager</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>srmspacemanager</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">It
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">It
 						has been renamed to “spacemanager”</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>acl</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>acl</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><br/>
@@ -337,7 +336,7 @@ Marc
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>dummy-prestager</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>dummy-prestager</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><br/>
@@ -347,7 +346,7 @@ Marc
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>webadmin</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>webadmin</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><br/>
@@ -357,7 +356,7 @@ Marc
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>hopping</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>hopping</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><br/>
@@ -367,19 +366,19 @@ Marc
 				</tr>
 				<tr>
 					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>srm-loginbroker</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>srm-loginbroker</i></font></font></p>
 					</td>
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">srm-loginbroker
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">srm-loginbroker
 						can be removed from the layout</font></font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="31%" style="border: none; padding: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><i>gsi-pam</i></font></font></p>
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>gsi-pam</i></font></font></p>
 					</td>
 					<td width="69%" style="border: none; padding: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">most
+						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">most
 						likely you can drop this service from the layout</font></font></p>
 					</td>
 				</tr>
@@ -575,78 +574,84 @@ Marc
 			<thead>
 				<tr>
 					<th width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Pattern</p>
+						<p><font size="1" style="font-size: 8pt">Pattern</font></p>
 					</th>
 					<th width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Meaning</p>
+						<p><font size="1" style="font-size: 8pt">Meaning</font></p>
 					</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>cell@domain</p>
+						<p><font size="1" style="font-size: 8pt">cell@domain</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Fully qualified cell address.</p>
+						<p><font size="1" style="font-size: 8pt">Fully qualified cell
+						address.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>cell</p>
+						<p><font size="1" style="font-size: 8pt">cell</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Well known cell.</p>
+						<p><font size="1" style="font-size: 8pt">Well known cell.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>GLOB@domain</p>
+						<p><font size="1" style="font-size: 8pt">GLOB@domain</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>All cells matching GLOB in domain.</p>
+						<p><font size="1" style="font-size: 8pt">All cells matching
+						GLOB in domain.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>cell@GLOB</p>
+						<p><font size="1" style="font-size: 8pt">cell@GLOB</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>All cells called cell in any domain matching GLOB.</p>
+						<p><font size="1" style="font-size: 8pt">All cells called cell
+						in any domain matching GLOB.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>cell@</p>
+						<p><font size="1" style="font-size: 8pt">cell@</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Short for cell@*, i.e. any cell called cell in any domain.</p>
+						<p><font size="1" style="font-size: 8pt">Short for cell@*, i.e.
+						any cell called cell in any domain.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>@domain</p>
+						<p><font size="1" style="font-size: 8pt">@domain</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Short for *@domain, i.e. any cell in the domain called
-						domain. 
+						<p><font size="1" style="font-size: 8pt">Short for *@domain,
+						i.e. any cell in the domain called domain. </font>
 						</p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>@</p>
+						<p><font size="1" style="font-size: 8pt">@</font></p>
 					</td>
 					<td width="416" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p>Short for *@*, i.e. any cell in the entire system.</p>
+						<p><font size="1" style="font-size: 8pt">Short for *@*, i.e.
+						any cell in the entire system.</font></p>
 					</td>
 				</tr>
 				<tr>
 					<td width="178" style="border: none; padding: 0in">
-						<p>*@domain1:cell@domain2</p>
+						<p><font size="1" style="font-size: 8pt">*@domain1:cell@domain2</font></p>
 					</td>
 					<td width="416" style="border: none; padding: 0in">
-						<p>Source routed cell path. The asterix is not a wildcard!</p>
+						<p><font size="1" style="font-size: 8pt">Source routed cell
+						path. The asterix is not a wildcard!</font></p>
 					</td>
 				</tr>
 			</tbody>
@@ -1917,11 +1922,54 @@ Marc
 <p>If you have installed any third party plugins that offer
 	new services (that you have instantiated in the layout file), then
 	remove these and check with the vendor for updated versions.</p>
+</ol>
+<ul>
+	<ul>
+		<li/>
+<p>CMS-TFC Plugins can be downloaded from <a href="https://www.dcache.org/downloads/xrootd4j/index.shtml">XRootD
+		CMS-TFC Releases</a> in <a href="https://www.dcache.org/">dCache.org</a>.
+				</p>
+		<ul>
+			<li/>
+<p>Package <a href="https://www.dcache.org/downloads/xrootd4j/1.3/xrootd4j-cms-plugin-1.3.7-1.noarch.rpm">xrootd4j-cms-plugin-1.3.7-1.noarch.rpm</a>
+			is actually working with dCache 2.13</p>
+		</ul>
+	</ul>
+</ul>
+<ul>
+	<ul>
+		<li/>
+<p>ATLAS N2N Plugins can be downloaded from the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
+		Repository</a>. 
+		</p>
+		<ul>
+			<li/>
+<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm">dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm
+			</a> is actually working with dCache 2.13.</p>
+		</ul>
+		<li/>
+<p>XRootD Monitoring plugins can be found in the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
+		Repository</a>. 
+		</p>
+		<ul>
+			<li/>
+<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm">dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm</a>
+			is actually working with dCache 2.13</p>
+		</ul>
+	</ul>
+</ul>
+<ol start="6">
 	<li/>
 <p>Run <code>dcache services</code> and compare the services
-	with the <a href="https://github.com/dCache/upgrade-guide-213/wiki#tab:services">table
-	listing changed services</a>. If any of those services are used,
-	replace them with the suggested alternative after upgrading.</p>
+	with the <a href="#Table1|table">table listing changed services</a>.
+	If any of those services are used, replace them with the suggested
+	alternative after upgrading.</p>
+	<li/>
+<p>Ensure that <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+	8 </font></font></code>is installed as your <i>default</i> Java (or
+	<i>unique</i>). Otherwise, please remove/substitute <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+	7</font></font></code> &amp; install <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+	8</font></font></code>.</p>
 	<li/>
 <p>Install the dCache 2.13 package using your package manager.</p>
 	<li/>
@@ -1942,12 +1990,96 @@ Marc
 	services defined in the layout file. You will also receive
 	information about properties not recognized by dCache - if these are
 	typos, fix them. Fix any errors and repeat.</p>
-	<li/>
-<p></p>
+	<ol>
+		<p>As a bare minimum, the following changes commonly have to be
+		applied during this step:</p>
+	</ol>
 </ol>
-<p><script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script><script src="dCache%202.13%20Release%20Notes_files/jquery-ui.js"></script><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script><br/>
-<br/>
-
-</p>
+<ul>
+	<ul>
+		<ul>
+			<li/>
+<p style="margin-bottom: 0in">Remove deprecated services. 
+			</p>
+			<li/>
+<p style="margin-bottom: 0in">Replace the <code><font color="#333333"><font size="2" style="font-size: 10pt">srmspacemanager</font></font></code>
+			service for <code><font color="#333333"><font size="2" style="font-size: 10pt">spacemanager</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">.</font></font></font></code></p>
+			<li/>
+<p style="margin-bottom: 0in"><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font size="2" style="font-size: 10pt"><code>dcache.enable.space-reservation</font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
+			</font></font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>is
+			set to </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>true</font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>
+			by default. Check if this needs to be disabled for specific
+			services.</span></font></font></font></code></p>
+		</ul>
+	</ul>
+</ul>
+<ol start="12">
+	<li/>
+<p>Verify that your HSM script can handle the <code>remove</code>
+	command. If not, update the HSM script or disable the HSM cleaner.</p>
+</ol>
+<ul>
+	<ul>
+		<li/>
+<p>Sites using <a href="http://www.fnal.gov/docs/products/enstore/">Enstore</a>
+		will have to set c<code><font color="#333333"><font size="2" style="font-size: 10pt">leaner.enable.hsm=false
+		</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">in
+		the </font></font></font></code><code><font color="#333333"><font size="2" style="font-size: 10pt">cleaner</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
+		service</font></font></font></code></p>
+	</ul>
+</ul>
+<ol start="13">
+	<li/>
+<p>If you use the SRM service, and if any door uses a
+	non-default root directory or any account uses a root directory
+	different than the file system root, then carefully read the section
+	on <a href="https://www.dcache.org/manuals/upgrade-2.10/upgrade-2.6-to-2.10.html#unique-turls">unique
+	write TURLs and upload directories</a> and adjust the configuration
+	accordingly.</p>
+</ol>
+<ul>
+	<ul>
+		<li/>
+<p>Verify that full path permission checks will work for your
+		name space. If not, update the permissions or define
+		<code>pnfsmanager.enable.full-path-permission-check</code> to
+		<code>false</code>.</p>
+	</ul>
+</ul>
+<ol start="14">
+	<li/>
+<p>If you have customized the look of the <code>webdav</code>
+	door, you should reset the style to the default and reapply any
+	customizations.</p>
+	<li/>
+<p>If you are using <a href="https://www.dcache.org/downloads/gui/index.shtml"><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">pCells</font></font></font></a>,
+	please update to the latest version. Check the <a href="https://www.dcache.org/downloads/gui/index.shtml">GUI
+	Download Page</a> in order to see which versions work with dCache
+	2.13.</p>
+	<li/>
+<p>If the node relies on any databases, then update the
+	schemas by running <code>dcache database update</code>.</p>
+	<li/>
+<p>Start dCache and verify that it works.</p>
+	<li/>
+<p>Run <code>dcache check-config</code> and fix any warnings.</p>
+</ol>
+<p>Note that some properties that were previously used by several
+services have to be replaced with a configuration for each service
+type. Check the documentation in <code>/usr/share/dcache/defaults</code>
+for any property you need to change.</p>
+<p>Also note that some properties have changed values or are
+inverted. The deprecated properties retain their old interpretation,
+however when replacing those with their new names, you have to update
+the value. In particular boolean properties that used to accept
+values like <em>yes</em>, <em>no</em>, <em>enabled</em>, <em>disabled</em>,
+now only accept <em>true</em> and <em>false</em>.</p>
+<h1 class="western">Frequently Asked Questions</h1>
+<h2 class="western">&lt;Question 1&gt;<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script><script src="dCache%202.13%20Release%20Notes_files/jquery-ui.js"></script><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script></h2>
+<h2 class="western">&lt;Question 2&gt;</h2>
+<p>.</p>
+<p>.</p>
+<p>.<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script></p>
+<h2 class="western">&lt;Question N&gt;<script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script></h2>
 </body>
 </html>
