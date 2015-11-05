@@ -4,7 +4,7 @@
 	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-05T12:11:20.140641848"/>
+	<meta name="changed" content="2015-11-05T15:30:48.359655808"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 	<style type="text/css">
@@ -94,18 +94,19 @@ Marc
 	they improve the consistency of dCache and thus ease the
 	configuration, but those changes do not fundamentally affect how
 	dCache works.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dCache
+	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><i><u><code>dCache
 	pools from version 2.10 can be mixed with services from dCache 2.13.
 	This enables a staged roll-out in which non-pool nodes are upgraded
 	to 2.13 first, followed by pools later. It is however recommended to
 	upgrade to the latest version of 2.10 before performing a staged
-	roll-out.</span></font></font></font></code></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>Upgrading
+	roll-out. </u></i></font></font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><i><u><code>[→
+	NEEDS TO BE REVISED]</span></u></i></font></font></font></code></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>Upgrading
 	directly from versions prior to 2.10 is not officially supported. If
 	you run versions before 2.10, we recommend upgrading to 2.10 first.
-	That is not to say that upgrading directly to 2.10 is not possible,
-	but we have not explicitly tested nor documented such an upgrade
-	path. [-&gt; NEEDS check]</span></font></font></font></code></p>
+	That is not to say that upgrading directly to 2.1</span></font></font></span></font></code><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>3</span></font></font></span></font></code><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>
+	is not possible, but we have not explicitly tested nor documented
+	such an upgrade path.</span></span></font></font></span></font></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Downgrading
 	after upgrade is not possible without manual intervention: In
 	particular database schemas have to be rolled back <i>before</i>
@@ -322,64 +323,6 @@ Marc
 					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">It
 						has been renamed to “spacemanager”</font></font></p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>acl</i></font></font></p>
-					</td>
-					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><br/>
-
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>dummy-prestager</i></font></font></p>
-					</td>
-					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><br/>
-
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>webadmin</i></font></font></p>
-					</td>
-					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><br/>
-
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>hopping</i></font></font></p>
-					</td>
-					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><br/>
-
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>srm-loginbroker</i></font></font></p>
-					</td>
-					<td width="69%" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">srm-loginbroker
-						can be removed from the layout</font></font></p>
-					</td>
-				</tr>
-				<tr>
-					<td width="31%" style="border: none; padding: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt"><i>gsi-pam</i></font></font></p>
-					</td>
-					<td width="69%" style="border: none; padding: 0in">
-						<p align="center"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="1" style="font-size: 8pt">most
-						likely you can drop this service from the layout</font></font></p>
 					</td>
 				</tr>
 			</tbody>
@@ -1671,7 +1614,8 @@ Marc
 	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>hsm
 	unset</font></font></font></code><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">commands
 	to provide more helpful error messages.</span></font></font></font></p>
-	<h3 class="western">Chimera / NameSpace changes</h3>
+	<h3 class="western"><a name="Chimera / NameSpace changes|outline"></a>
+	Chimera / NameSpace changes</h3>
 	<h4 class="western"><a name="chimeracleansoldleakedtaginodesuponupgrade"></a>
 	Chimera cleans old leaked tag inodes upon upgrade</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">A
@@ -1822,7 +1766,40 @@ Marc
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">has
 	been improved.</span></font></font></font></p>
 	<h1 class="western">Databases</h1>
-	<h3 class="western">New defaults for database names and owners</h3>
+	<h2 class="western">Schema Management</h2>
+	<p>Except for the <code>srm</code> and <code>replica</code>
+	services, all databases in dCache are managed through the <em>liquibase</em>
+	schema management library. This now also includes the <code>spacemanager</code>
+	service. The SQL scripts for creating the Chimera schema by hand are
+	no longer shipped with dCache.</p>
+	<p>Schema changes are automatically applied the first time a service
+	using the schema is started. Such changes may also be applied
+	manually before starting dCache using the <code>dcache database
+	update</code> command. It will update the schemas of all databases
+	used by services configured on the current node.</p>
+	<p>For even more hands-on schema management, the <code>dcache
+	database showUpdateSQL</code> command was added. It outputs the SQL
+	that would be executed if <code>dcache database update</code> was
+	executed. The emitted SQL may be applied manually to the database,
+	thereby updating the schema.</p>
+	<p>Before downgrading dCache, it is essential that schema changes
+	are rolled back to the earlier version. This needs to be done <strong>before</strong>
+	installing the earlier version of dCache. Schema changes can be
+	rolled back using the <code>dcache database rollbackToDate</code>
+	command. It is important to remember the date the schema changes
+	where applied in the first place so that it can be rolled back to
+	the version prior to the upgrade.</p>
+	<p>NOTE The <code>nfs</code> service does not automatically apply
+	schema changes to Chimera - only the <code>pnfsmanager</code>
+	service does that. <code>nfs</code> will however check whether the
+	Chimera schema is current and refuse to start if not. One
+	consequence of this is that if <code>nfs</code> and <code>pnfsmanager</code>
+	run in the same domain, either <code>nfs</code> must be placed after
+	<code>pnfsmanager</code> in the layout file or the changes must be
+	applied manually using <code>dcache database update</code>.</p>
+	<h2 class="western">Schema Changes</h2>
+	<h3 class="western"><a name="New defaults for database names and owners|outline"></a>
+	New defaults for database names and owners</h3>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	defaults for database names are now such that each logical database
 	is stored separately. Except for Chimera, this means that each RDBMS
@@ -1862,11 +1839,7 @@ Marc
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#   the passwords in the dCache configuration files.</span></font></font></font></code>
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>#</span></font></font></font></code>
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>dcache.db.password.file =</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
-	<br/>
-<br/>
-
-	</p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Upon
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Upon
 	upgrade, existing sites should update the settings to match the
 	previous setup:</span></font></font></font></p>
 	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>srm.db.name = dcache</span></font></font></font></code>
@@ -1891,195 +1864,204 @@ Marc
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>billing.db.user = srmdcache</span></font></font></font></code>
 
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.name = alarms</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.user = srmdcache</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
-	<br/>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.user = srmdcache</span></font></font></font></code></pre><h3 class="western">
+	Chimera</h3>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>Changes
+	on Chimera can be found at <a href="#Chimera / NameSpace changes|outline">Chimera
+	/ NameSpace changes</a>.</span></font></font></font></code></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>Also,
+	refer to <a href="#New defaults for database names and owners|outline">New
+	defaults for database names and owners</a> for database changes
+	related on Chimera.</span></font></font></font></code></p>
+	<h1 class="western">Upgrade Procedure</h1>
+	<h2 class="western">Steps</h2>
+	<ol>
+		<li/>
+<p>If you use SRM, update to the latest SRM client version
+		available.</p>
+		<li/>
+<p>Upgrade to the latest patch level release of the dCache
+		release being in use.</p>
+		<li/>
+<p>Prior to upgrading,  run <code>dcache check-config</code>
+		and fix any warnings. Information about properties marked
+		deprecated, obsolete or forbidden in version 2.10 or earlier has
+		been dropped in 2.13. Failing to do this before upgrading will mean
+		that you will not receive warnings or errors for using an old
+		property.</p>
+		<li/>
+<p>If the node relies on any databases (you may check the
+		output of <code>dcache database ls</code> to recognize the services
+		that do), then tag the current schema version by running <code>dcache
+		database tag dcache-2.</code><code>10</code>.</p>
+		<li/>
+<p>If you have installed any third party plugins that offer
+		new services (that you have instantiated in the layout file), then
+		remove these and check with the vendor for updated versions.</p>
+	</ol>
+	<ul>
+		<ul>
+			<li/>
+<p>CMS-TFC Plugins can be downloaded from <a href="https://www.dcache.org/downloads/xrootd4j/index.shtml">XRootD
+			CMS-TFC Releases</a> in <a href="https://www.dcache.org/">dCache.org</a>.
+						</p>
+			<ul>
+				<li/>
+<p>Package <a href="https://www.dcache.org/downloads/xrootd4j/1.3/xrootd4j-cms-plugin-1.3.7-1.noarch.rpm">xrootd4j-cms-plugin-1.3.7-1.noarch.rpm</a>
+				is actually working with dCache 2.13</p>
+			</ul>
+		</ul>
+	</ul>
+	<ul>
+		<ul>
+			<li/>
+<p>ATLAS N2N Plugins can be downloaded from the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
+			Repository</a>. 
+			</p>
+			<ul>
+				<li/>
+<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm">dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm
+				</a> is actually working with dCache 2.13.</p>
+			</ul>
+			<li/>
+<p>XRootD Monitoring plugins can be found in the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
+			Repository</a>. 
+			</p>
+			<ul>
+				<li/>
+<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm">dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm</a>
+				is actually working with dCache 2.13</p>
+			</ul>
+		</ul>
+	</ul>
+	<ol start="6">
+		<li/>
+<p>Run <code>dcache services</code> and compare the services
+		with the <a href="#Table1|table">table listing changed services</a>.
+		If any of those services are used, replace them with the suggested
+		alternative after upgrading.</p>
+		<li/>
+<p>Ensure that <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+		8 </font></font></code>is installed as your <i>default</i> Java (or
+		<i>unique</i>). Otherwise, please remove/substitute <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+		7</font></font></code> &amp; install <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
+		8</font></font></code>.</p>
+		<li/>
+<p>Install the dCache 2.13 package using your package
+		manager.</p>
+		<li/>
+<p>Reset <code>/etc/dcache/logback.xml</code> to the default
+		file. How this is done depends on your package manager: Debian will
+		ask during package installation whether you want the new version
+		from the package (say yes). RPM will leave the new version as
+		<code>/etc/dcache/logback.xml.rpmnew</code> and expects you to copy
+		it over.</p>
+		<li/>
+<p>If you used either <code>head</code>, <code>pool</code>,
+		or <code>single</code> as the layout name, you should check that
+		the package manager hasn't renamed your layout file.</p>
+		<li/>
+<p>Run <code>dcache check-config</code>. You will receive an
+		error for any forbidden property and a warning for any deprecated
+		or obsolete property. You will receive errors about unrecognized
+		services defined in the layout file. You will also receive
+		information about properties not recognized by dCache - if these
+		are typos, fix them. Fix any errors and repeat.</p>
+		<ol>
+			<p>As a bare minimum, the following changes commonly have to be
+			applied during this step:</p>
+		</ol>
+	</ol>
+	<ul>
+		<ul>
+			<ul>
+				<li/>
+<p style="margin-bottom: 0in">Remove deprecated services. 
+				</p>
+				<li/>
+<p style="margin-bottom: 0in">Replace the <code><font color="#333333"><font size="2" style="font-size: 10pt">srmspacemanager</font></font></code>
+				service for <code><font color="#333333"><font size="2" style="font-size: 10pt">spacemanager</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">.</font></font></font></code></p>
+				<li/>
+<p style="margin-bottom: 0in"><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font size="2" style="font-size: 10pt"><code>dcache.enable.space-reservation</font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
+				</font></font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>is
+				set to </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>true</font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>
+				by default. Check if this needs to be disabled for specific
+				services.</span></font></font></font></code></p>
+			</ul>
+		</ul>
+	</ul>
+	<ol start="12">
+		<li/>
+<p>Verify that your HSM script can handle the <code>remove</code>
+		command. If not, update the HSM script or disable the HSM cleaner.</p>
+	</ol>
+	<ul>
+		<ul>
+			<li/>
+<p>Sites using <a href="http://www.fnal.gov/docs/products/enstore/">Enstore</a>
+			will have to set c<code><font color="#333333"><font size="2" style="font-size: 10pt">leaner.enable.hsm=false</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
+			in the </font></font></font></code><code><font color="#333333"><font size="2" style="font-size: 10pt">cleaner</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
+			service.</font></font></font></code></p>
+		</ul>
+	</ul>
+	<ol start="13">
+		<li/>
+<p>If you use the SRM service, and if any door uses a
+		non-default root directory or any account uses a root directory
+		different than the file system root, then carefully read the
+		section on <a href="https://www.dcache.org/manuals/upgrade-2.10/upgrade-2.6-to-2.10.html#unique-turls">unique
+		write TURLs and upload directories</a> and adjust the configuration
+		accordingly.</p>
+	</ol>
+	<ul>
+		<ul>
+			<li/>
+<p>Verify that full path permission checks will work for
+			your name space. If not, update the permissions or define
+			<code>pnfsmanager.enable.full-path-permission-check</code> to
+			<code>false</code>.</p>
+		</ul>
+	</ul>
+	<ol start="14">
+		<li/>
+<p>If you have customized the look of the <code>webdav</code>
+		door, you should reset the style to the default and reapply any
+		customizations.</p>
+		<li/>
+<p>If you are using <a href="https://www.dcache.org/downloads/gui/index.shtml"><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">pCells</font></font></font></a>,
+		please update to the latest version. Check the <a href="https://www.dcache.org/downloads/gui/index.shtml">GUI
+		Download Page</a> in order to see which versions work with dCache
+		2.13.</p>
+		<li/>
+<p>If the node relies on any databases, then update the
+		schemas by running <code>dcache database update</code>.</p>
+		<li/>
+<p>Start dCache and verify that it works.</p>
+		<li/>
+<p>Run <code>dcache check-config</code> and fix any warnings.</p>
+	</ol>
+	<p>Note that some properties that were previously used by several
+	services have to be replaced with a configuration for each service
+	type. Check the documentation in <code>/usr/share/dcache/defaults</code>
+	for any property you need to change.</p>
+	<p>Also note that some properties have changed values or are
+	inverted. The deprecated properties retain their old interpretation,
+	however when replacing those with their new names, you have to
+	update the value. In particular boolean properties that used to
+	accept values like <em>yes</em>, <em>no</em>, <em>enabled</em>,
+	<em>disabled</em>, now only accept <em>true</em> and <em>false</em>.</p>
+	<h1 class="western">Frequently Asked Questions</h1>
+	<h2 class="western">&lt;Question 1&gt;<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script><script src="dCache%202.13%20Release%20Notes_files/jquery-ui.js"></script><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script></h2>
+	<h2 class="western">&lt;Question 2&gt;</h2>
+	<p>.</p>
+	<p>.</p>
+	<p>.<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script></p>
+	<h2 class="western"><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;Question
+	</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>N&gt;</span></font></font></font></code></h2>
+</div>
+<h2 class="western"><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script><br/>
 <br/>
 
-	</p>
-</div>
-<h1 class="western">Upgrade Procedure</h1>
-<h2 class="western">Steps</h2>
-<ol>
-	<li/>
-<p>If you use SRM, update to the latest SRM client version
-	available.</p>
-	<li/>
-<p>Upgrade to the latest patch level release of the dCache
-	release being in use.</p>
-	<li/>
-<p>Prior to upgrading,  run <code>dcache check-config</code>
-	and fix any warnings. Information about properties marked
-	deprecated, obsolete or forbidden in version 2.10 or earlier has
-	been dropped in 2.13. Failing to do this before upgrading will mean
-	that you will not receive warnings or errors for using an old
-	property.</p>
-	<li/>
-<p>If the node relies on any databases (you may check the
-	output of <code>dcache database ls</code> to recognize the services
-	that do), then tag the current schema version by running <code>dcache
-	database tag dcache-2.</code><code>10</code>.</p>
-	<li/>
-<p>If you have installed any third party plugins that offer
-	new services (that you have instantiated in the layout file), then
-	remove these and check with the vendor for updated versions.</p>
-</ol>
-<ul>
-	<ul>
-		<li/>
-<p>CMS-TFC Plugins can be downloaded from <a href="https://www.dcache.org/downloads/xrootd4j/index.shtml">XRootD
-		CMS-TFC Releases</a> in <a href="https://www.dcache.org/">dCache.org</a>.
-				</p>
-		<ul>
-			<li/>
-<p>Package <a href="https://www.dcache.org/downloads/xrootd4j/1.3/xrootd4j-cms-plugin-1.3.7-1.noarch.rpm">xrootd4j-cms-plugin-1.3.7-1.noarch.rpm</a>
-			is actually working with dCache 2.13</p>
-		</ul>
-	</ul>
-</ul>
-<ul>
-	<ul>
-		<li/>
-<p>ATLAS N2N Plugins can be downloaded from the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
-		Repository</a>. 
-		</p>
-		<ul>
-			<li/>
-<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm">dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm
-			</a> is actually working with dCache 2.13.</p>
-		</ul>
-		<li/>
-<p>XRootD Monitoring plugins can be found in the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
-		Repository</a>. 
-		</p>
-		<ul>
-			<li/>
-<p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm">dcache-plugin-xrootd-monitor-7.0.0-0.noarch.rpm</a>
-			is actually working with dCache 2.13</p>
-		</ul>
-	</ul>
-</ul>
-<ol start="6">
-	<li/>
-<p>Run <code>dcache services</code> and compare the services
-	with the <a href="#Table1|table">table listing changed services</a>.
-	If any of those services are used, replace them with the suggested
-	alternative after upgrading.</p>
-	<li/>
-<p>Ensure that <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
-	8 </font></font></code>is installed as your <i>default</i> Java (or
-	<i>unique</i>). Otherwise, please remove/substitute <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
-	7</font></font></code> &amp; install <code><font color="#333333"><font size="2" style="font-size: 10pt">Java
-	8</font></font></code>.</p>
-	<li/>
-<p>Install the dCache 2.13 package using your package manager.</p>
-	<li/>
-<p>Reset <code>/etc/dcache/logback.xml</code> to the default
-	file. How this is done depends on your package manager: Debian will
-	ask during package installation whether you want the new version
-	from the package (say yes). RPM will leave the new version as
-	<code>/etc/dcache/logback.xml.rpmnew</code> and expects you to copy
-	it over.</p>
-	<li/>
-<p>If you used either <code>head</code>, <code>pool</code>, or
-	<code>single</code> as the layout name, you should check that the
-	package manager hasn't renamed your layout file.</p>
-	<li/>
-<p>Run <code>dcache check-config</code>. You will receive an
-	error for any forbidden property and a warning for any deprecated or
-	obsolete property. You will receive errors about unrecognized
-	services defined in the layout file. You will also receive
-	information about properties not recognized by dCache - if these are
-	typos, fix them. Fix any errors and repeat.</p>
-	<ol>
-		<p>As a bare minimum, the following changes commonly have to be
-		applied during this step:</p>
-	</ol>
-</ol>
-<ul>
-	<ul>
-		<ul>
-			<li/>
-<p style="margin-bottom: 0in">Remove deprecated services. 
-			</p>
-			<li/>
-<p style="margin-bottom: 0in">Replace the <code><font color="#333333"><font size="2" style="font-size: 10pt">srmspacemanager</font></font></code>
-			service for <code><font color="#333333"><font size="2" style="font-size: 10pt">spacemanager</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">.</font></font></font></code></p>
-			<li/>
-<p style="margin-bottom: 0in"><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font size="2" style="font-size: 10pt"><code>dcache.enable.space-reservation</font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-			</font></font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>is
-			set to </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>true</font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>
-			by default. Check if this needs to be disabled for specific
-			services.</span></font></font></font></code></p>
-		</ul>
-	</ul>
-</ul>
-<ol start="12">
-	<li/>
-<p>Verify that your HSM script can handle the <code>remove</code>
-	command. If not, update the HSM script or disable the HSM cleaner.</p>
-</ol>
-<ul>
-	<ul>
-		<li/>
-<p>Sites using <a href="http://www.fnal.gov/docs/products/enstore/">Enstore</a>
-		will have to set c<code><font color="#333333"><font size="2" style="font-size: 10pt">leaner.enable.hsm=false
-		</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">in
-		the </font></font></font></code><code><font color="#333333"><font size="2" style="font-size: 10pt">cleaner</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
-		service</font></font></font></code></p>
-	</ul>
-</ul>
-<ol start="13">
-	<li/>
-<p>If you use the SRM service, and if any door uses a
-	non-default root directory or any account uses a root directory
-	different than the file system root, then carefully read the section
-	on <a href="https://www.dcache.org/manuals/upgrade-2.10/upgrade-2.6-to-2.10.html#unique-turls">unique
-	write TURLs and upload directories</a> and adjust the configuration
-	accordingly.</p>
-</ol>
-<ul>
-	<ul>
-		<li/>
-<p>Verify that full path permission checks will work for your
-		name space. If not, update the permissions or define
-		<code>pnfsmanager.enable.full-path-permission-check</code> to
-		<code>false</code>.</p>
-	</ul>
-</ul>
-<ol start="14">
-	<li/>
-<p>If you have customized the look of the <code>webdav</code>
-	door, you should reset the style to the default and reapply any
-	customizations.</p>
-	<li/>
-<p>If you are using <a href="https://www.dcache.org/downloads/gui/index.shtml"><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">pCells</font></font></font></a>,
-	please update to the latest version. Check the <a href="https://www.dcache.org/downloads/gui/index.shtml">GUI
-	Download Page</a> in order to see which versions work with dCache
-	2.13.</p>
-	<li/>
-<p>If the node relies on any databases, then update the
-	schemas by running <code>dcache database update</code>.</p>
-	<li/>
-<p>Start dCache and verify that it works.</p>
-	<li/>
-<p>Run <code>dcache check-config</code> and fix any warnings.</p>
-</ol>
-<p>Note that some properties that were previously used by several
-services have to be replaced with a configuration for each service
-type. Check the documentation in <code>/usr/share/dcache/defaults</code>
-for any property you need to change.</p>
-<p>Also note that some properties have changed values or are
-inverted. The deprecated properties retain their old interpretation,
-however when replacing those with their new names, you have to update
-the value. In particular boolean properties that used to accept
-values like <em>yes</em>, <em>no</em>, <em>enabled</em>, <em>disabled</em>,
-now only accept <em>true</em> and <em>false</em>.</p>
-<h1 class="western">Frequently Asked Questions</h1>
-<h2 class="western">&lt;Question 1&gt;<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script><script src="dCache%202.13%20Release%20Notes_files/jquery-ui.js"></script><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script></h2>
-<h2 class="western">&lt;Question 2&gt;</h2>
-<p>.</p>
-<p>.</p>
-<p>.<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script></p>
-<h2 class="western">&lt;Question N&gt;<script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script></h2>
+</h2>
 </body>
 </html>
