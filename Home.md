@@ -4,9 +4,11 @@
 	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-05T15:33:52.224221521"/>
+	<meta name="changed" content="2015-11-06T16:34:12.834589501"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="created" content="00:00:00">
+	<meta name="changed" content="2015-11-05T15:33:52.224221521">
 	<style type="text/css">
 		@page { margin: 0.79in }
 		address { color: #333333; font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 142% }
@@ -21,7 +23,7 @@
 		h2.cjk { font-family: "Poiret One"; font-size: 22pt }
 		h2.ctl { font-family: "Poiret One"; font-size: 22pt }
 		h3 { margin-top: 0.21in; margin-bottom: 0.1in; font-variant: normal; color: #000000; line-height: 120% }
-		h3.western { font-family: "Poiret One"; font-style: italic }
+		h3.western { font-family: "Poiret One"; font-size: 13pt; font-style: italic }
 		h3.cjk { font-family: "Poiret One"; font-size: 18pt }
 		h3.ctl { font-family: "Poiret One"; font-size: 18pt }
 		h4 { color: #000000; line-height: 142% }
@@ -30,6 +32,11 @@
 		h4.ctl { font-family: "Poiret One"; font-size: 13pt }
 		pre { margin-top: 0.1in; margin-bottom: 0.08in; color: #333333; font-family: monospace, monospace }
 		th p { margin-bottom: 0.1in; color: #333333; font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 142% }
+		dd { color: #333333 }
+		h5 { color: #333333 }
+		h5.cjk { font-family: "Droid Sans Fallback" }
+		h5.ctl { font-family: "FreeSans" }
+		dt { color: #333333 }
 		a:link { color: #428bca; text-decoration: none }
 		code { font-family: monospace, monospace }
 		a:visited { color: #b3333a; text-decoration: none }
@@ -41,16 +48,14 @@
 	<font face="Albany, sans-serif"><font size="6" style="font-size: 26pt"><i><b>The
 	ultimate golden release upgrade guide<br/>
 <font size="4" style="font-size: 14pt">How
-	to get from dCache 2.</font><font size="4" style="font-size: 14pt">10</font><font size="4" style="font-size: 14pt">
-	to dCache 2.1</font><font size="4" style="font-size: 14pt">3</font></b></i></font></font></p>
+	to get from dCache 2.10</font> <font size="4" style="font-size: 14pt">to
+	dCache 2.13</font></b></i></font></font></p>
 	<address style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><strong>Authors</font></font></font></strong><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974"><br/>
 Gerd
 	Behrmann &lt;behrmann@ndgf.org&gt;<br/>
 Paul</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Millar</font></font></font><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">&lt;paul.millar@desy.de&gt;<br/>
-</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><b><font color="#656974">Revised
-	edition by: </b></font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974"><br/>
 Marc
 	Caubet &lt;mcaubet@pic.es&gt;</span></font></font></font></address>
 	<h1 class="western">About this Document</h1>
@@ -58,14 +63,14 @@ Marc
 	dCache golden release upgrade guides aim to make migrating between
 	golden releases easier by compiling all important information into a
 	single document. The document is based on the release notes of
-	versions 2.7, 2.8, 2.9 and 2.10. In contrast to the release notes,
-	the guide ignores minor changes and is structured more along the
-	lines of functionality groups rather than individual services.</span></font></font></font></p>
+	versions 2.10, 2.11, 2.12 and 2.13. In contrast to the release
+	notes, the guide ignores minor changes and is structured more along
+	the lines of functionality groups rather than individual services.</span></font></font></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Although
 	the guide aims to collect all information required to upgrade from
 	dCache 2.10 to 2.13, there is information in the release notes not
 	found in this guide. The reader is advised to at least have a brief
-	look at the release notes found </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">at</span></font></font></font>
+	look at the release notes found at</span></font></font></font>
 	<a href="http://www.dcache.org/">dCache.org</a>.</p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">There
 	are plenty of changes to configuration properties, default values,
@@ -99,14 +104,14 @@ Marc
 	This enables a staged roll-out in which non-pool nodes are upgraded
 	to 2.13 first, followed by pools later. It is however recommended to
 	upgrade to the latest version of 2.10 before performing a staged
-	roll-out. </u></i></font></font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><i><u><code>[→
-	NEEDS TO BE REVISED]</span></u></i></font></font></font></code></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>Upgrading
+	roll-out. [→ NEEDS TO BE REVISED]</span></u></i></font></font></font></code></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>Upgrading
 	directly from versions prior to 2.10 is not officially supported. If
 	you run versions before 2.10, we recommend upgrading to 2.10 first.
-	That is not to say that upgrading directly to 2.1</span></font></font></span></font></code><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>3</span></font></font></span></font></code><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>
-	is not possible, but we have not explicitly tested nor documented
-	such an upgrade path.</span></span></font></font></span></font></code></p>
+	That is not to say that upgrading directly to 2.13</span></font></font></span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><code>
+	</span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="font-style: normal"><code>is
+	not possible, but we have not explicitly tested nor documented such
+	an upgrade path.</span></span></font></font></span></font></span></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Downgrading
 	after upgrade is not possible without manual intervention: In
 	particular database schemas have to be rolled back <i>before</i>
@@ -115,6 +120,101 @@ Marc
 	and then back to the Berkeley DB back-end after downgrade.</span></font></font></font></p>
 	<h1 class="western"><a name="executivesummary"></a>Executive summary</h1>
 	<h2 class="western">Highlights from dCache release 2.13:</h2>
+	<h3 class="western">Highlights introduced on dCache 2.11:</h3>
+	<ul>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Faster
+		deletion speeds</span></font></font></font></p>
+	</ul>
+	<ul>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Better
+		integration of alarms service, easier configuration, and predefined
+		alarms</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Multiple
+		GIDs in kpwd</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Less
+		clutter in GLUE 2 StorageShare</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		pool response during HSM request bursts</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Reduced
+		latency on write</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Automatic
+		throttling of SRM request rate when database request queue is full</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Decoupling
+		of transfer managers from srm database</span></font></font></font></p>
+	</ul>
+	<h3 class="western">Highlights introduced on dCache 2.12:</h3>
+	<ul>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">New
+		site description property to add local branding.</span></font></font></font></p>
+	</ul>
+	<ul>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Admin
+		shell supports Ctrl-C to interrupt commands.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Alarms
+		service can share domains with other services.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		attribute handling in Chimera.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Shorter
+		session identifiers.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">FTP
+		and DCAP cell names are unique across restarts.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Info
+		provider publishes all global network interfaces.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		login broker registration and SRM door selection, including
+		improved IPv6 support.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		and more robust NFS proxy mode.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">On
+		the fly checksum calculation for NFS and xrootd.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		nearline storage Service Provider Interface for more flexible
+		drivers.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Precomputed
+		repository statistics in pools.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">HTTP
+		and xrootd uploads block until post-processing completes.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Reduced
+		memory consumption in pools using Berkeley DB.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Site
+		specific srmPing attributes.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Parameterized
+		WebDAV templates.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">More
+		uniform access logs.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Localized
+		timestamps in pinboard.</span></font></font></font></p>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Improved
+		bash completion.</span></font></font></font></p>
+	</ul>
+	<h3 class="western">Highlights introduced on dCache 2.13:</h3>
 	<ul>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">major
@@ -155,6 +255,45 @@ Marc
 	</ul>
 	<h2 class="western"><a name="incompatibilities"></a>Incompatibilities</h2>
 	<ul>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">All
+		properties marked forbidden or obsolete are now no longer
+		recognised by dCache. All properties that were deprecated in 2.10
+		are now marked forbidden.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+		poolmanager.conf file should be regenerated using the <code>save</code>
+		command before upgrading.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Instatiation
+		of WAR files in the httpd service has changed. Custom <code>httpd.conf</code>
+		configurations will have to be updated.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Local
+		customizations to the WebDAV directory listing template will likely
+		have to be updated.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Third
+		party xrootd channel handler plugins from previous releases are not
+		compatible with dCache 2.1</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">3,
+		except for the <a href="https://www.dcache.org/downloads/xrootd4j/index.shtml">XRootD
+		CMS-TFC Release</a></font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
+		Contact the vendor for updates plugins. </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Please
+		check <a href="#Steps|outline">Installation of Plugins</a></font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+		</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">for
+		further information.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Local
+		modifications to logback.xml should be reapplied to the upstream
+		version.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+		authorization rules for space reservations without an owner has
+		changed.</span></font></font></font></p>
+		<li/>
+<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+		webadmin interface no longer provides access to the info service.
+		The same functionality is available through other httpd plugins.</span></font></font></font></p>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Java
 		8 is required for running dCache 2.13. Both the Oracle JDK and
@@ -443,7 +582,200 @@ Marc
 	import</font></font></font></code><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">commands
 	have been removed from the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">script.</span></font></font></font></p>
-	<h2 class="western">What's new</h2>
+	<h4 class="western"><a name="datanucleuspropertyfileinaccessible"></a>
+	DataNucleus property file inaccessible</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	DataNucleus property file for low level database configuration is no
+	longer exposed. The configuration properties
+	</font></font></font><font color="#656974"><font face="monospace, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.datanucleus-properties.path</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
+	</font></font></font><font color="#656974"><font face="monospace, monospace"><font size="2" style="font-size: 10pt"><code>billing.db.config.path</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
+	and </font></font></font><font color="#656974"><font face="monospace, monospace"><font size="2" style="font-size: 10pt"><code>httpd.alarms.db.config.path</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	are obsolete.</span></font></font></font></p>
+	<h2 class="western"><u>What's new</u></h2>
+	<h3 class="western">Changes affecting several services</h3>
+	<h4 class="western">Site description property</h4>
+	<p style="text-decoration: none">There are several places where
+	dCache provides a short, human-readable description of this dCache
+	instance or where this would make sense: the info-provider, the
+	webdav directory listing and the webadmin interface. This release
+	introduces the <code>dcache.description</code> property that is used
+	as a default in these places.</p>
+	<h4 class="western" style="text-decoration: none"><a name="shortsessionstrings"></a>
+	Short session strings</h4>
+	<p><span style="text-decoration: none">FTP, WebDAV and NFS doors now
+	use BASE–64 encoding for the session counter. For such doors,
+	sessions have the form </span><code><span style="text-decoration: none">door:&lt;cell&gt;@&lt;domain&gt;:&lt;counter&gt;</span></code><span style="text-decoration: none">.
+	The </span><code><span style="text-decoration: none">&lt;counter&gt;</span></code><span style="text-decoration: none">
+	part used to be base–10 encoded (i.e., a normal integer number).
+	</span><span style="text-decoration: none">T</span><span style="text-decoration: none">his
+	part is now a base–64 number. The result is shorter log lines and
+	billing entries.</span></p>
+	<h4 class="western" style="text-decoration: none"><a name="improvedshutdown"></a>
+	Improved shutdown</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">When
+	a dCache domain shuts down, it asks each cell in turn to stop. As a
+	backup procedure, dCache will wait up to one second for all threads
+	associated with that cell to terminate before explicitly
+	interrupting any of that cell’s remaining threads. The </span></font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><code>dcache
+	stop</span></font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">
+	command, which triggers the domain shutdown, will wait up to ten
+	seconds for the domain to finish shutting down. After this, it kills
+	the java process outright. Therefore domain shutdown must finish
+	before this deadline to achieve a clean shutdown.</span></span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	shutdown procedure of several services (billing, httpd, loginbroker,
+	pool, poolmanager, replica) have been improved by explicitly
+	stopping background activity. Previous versions of dCache before
+	2.11 relied on dCache’s backup procedure for terminating left-over
+	activity. By explicity stopping background activity, shutting down
+	each of these services can now take less than one second.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Shutting
+	down the pnfsmanager service has also improved. It is now faster,
+	cleaner and safer. Previously, pnfsmanager also relied on the backup
+	procedure to terminate on-going activity; this was unfortunate not
+	only because it slowed down the shutdown but also that such activity
+	could attempt to use the database after the database connection pool
+	was stopped. This could result in errors being logged and risked
+	partial processing of requests. This was fixed on dCache 2.11.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
+	shutting down services that use a thread-pool for processing
+	messages (gplazma, pinmanager, pool, srm), the shutdown sequence now
+	ensures all threads have stopped before closing resources. As with
+	pnfsmanager, previous versions of dCache risked concurrent activity
+	continuing after database connections have been stopped. This is now
+	fixed.</span></font></font></font></p>
+	<h4 class="western" style="text-decoration: none"><a name="improvedhttpservices"></a>
+	Improved HTTP services</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Jetty
+	is the web-server framework used by the webdav, httpd and srm
+	services. In HTTP 1.1, a network connection is kept open unless the
+	client explicitly requests it be closed. To the user, subsequent
+	requests appear to be processed faster as there is no overhead from
+	establishing a new TCP connection and SSL/TLS/GSI context.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Before
+	dCache version 2.11, each HTTP connection occupies a thread, even
+	when waiting for the client to send the next request. Such occupied
+	threads, cannot process requests from other clients. This made
+	tuning dCache for optimum performance difficult: many clients
+	connected but not issuing requests will result in high memory usage,
+	but reducing this number can impact on the server’s ability to
+	handle concurrent requests. Safe configurations will likely lead to
+	dCache under performing under high load. With v2.11 and above,
+	dCache will free up the thread while waiting for the client’s next
+	request, making it easier to obtain optimum performance.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">A
+	separate improvement is that dCache reacts better when faced with
+	many clients attempting to connect at (nearly) the same time.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
+	HTTP 1.1, if the client decides to keep the connection open, the
+	server may still close it later on. In dCache, the policy is to
+	close any connection that remains idle for too long. Idle means no
+	traffic flowing in either direction; either dCache is waiting for
+	the next client request or the client is waiting for dCache’s
+	response.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">By
+	default, srm service will close connections after one minute of
+	inactivity; the webdav service will close idle connections after
+	five minutes of inactivity; and, for httpd service, connections are
+	closed after 30 seconds of inactivity. These idle timeouts may be
+	adjusted through dCache configuration properties.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Jetty
+	also has the concept of being low on resources. This is triggered
+	when all request processing threads are active and there are more
+	clients waiting to connect; for example, when many clients
+	attempting to connect at (more or less) the same time.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
+	Jetty detects it is low on resources, it can react by reducing the
+	timeout for idle connections. By more aggressively closing idle
+	connections, the service can “degrade gracefully” when faced
+	with a sudden inrush of client connections; the users experience
+	only a slight delay in receiving replies as the necessary resources
+	are quickly freed. The srm and webdav services reduce idle
+	connection to 20 seconds and 30 seconds respectively, whereas httpd
+	does not react.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
+	previous versions of dCache, when low on resources, the more
+	aggressive idle-disconnection policy would affect only new
+	connections; the existing idle connections would enjoy longer
+	timeouts. With dCache v2.11+, all SRM or WebDAV connections
+	experience the reduced idle-connection threshold.</span></font></font></font></p>
+	<h4 class="western" style="text-decoration: none"><a name="improveddeletionspeed"></a>
+	Improved deletion speed</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	database updates needed to delete a file has been reduced, making
+	deletions faster. The effect is most pronounced if the file
+	contained many non-empty levels. This affects the pnfsmanager and
+	nfs services.</span></font></font></font></p>
+	<h4 class="western">Unified mover timeout handling in doors</h4>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Doors
+	have several timeouts related to starting a mover on a pool, however
+	the precise semantics were not unified. With this version, all doors
+	use common timeout concepts for pool selection, mover creation and
+	mover queuing.</span></font></font></font></p>
+	<h4 class="western"><a name="uniqueftpanddcapcellnames"></a>Unique
+	FTP and DCAP cell names</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">DCAP
+	and FTP doors instantiate a cell per client connection. The names of
+	these cells are formed by concanating the door’s name with a
+	counter. This counter used to reset on every restart. With this
+	release, the names are derived from a time stamp and with high
+	property the names are unique accross restarts. To reduce the length
+	of the names, the counter is base 64 encoded.</span></font></font></font></p>
+	<h4 class="western"><a name="shortersessionidentifiers"></a>Shorter
+	session identifiers</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Most
+	log messages include a session identifier and link all log messages
+	generated by a common user session. These session identifiers are
+	usually formed by combining a cell name with a counter. For FTP and
+	DCAP doors this lead to session identifiers with two counters,
+	resulting in needlessly long identifiers. With this release such
+	redundancy is avoided.</span></font></font></font></p>
+	<h4 class="western"><a name="defaultftpinternalnetworkinterfacechanged"></a>
+	Default FTP internal network interface changed</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">FTP
+	doors can act as proxies for the data channel between pools and
+	clients. When establishing such a proxy, the FTP door listens for a
+	connection from the pool. Before, the interface the door would
+	listen on on multi-homed hosts would default to the interface the
+	FTP client connected over. Since the client connection has no
+	relationship to which network pools are accessible from, this
+	release changes the door such that it listens to the interface to
+	which the host name resolves. Like before, the default can be
+	overriden by setting the </span></font></font></font><font color="#333333"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><code>ftp.net.internal</span></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">
+	property.</span></span></font></font></font></p>
+	<h4 class="western"><a name="loginbrokerandsrmgainipv6support"></a>loginbroker
+	and SRM gain IPv6 support</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	loginbroker service acts as a registry for doors and their network
+	interfaces.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
+	this release, doors register both IPv4 and IPv6 interfaces with
+	their loginbrokers. The discovery of network interfaces is now
+	dynamic such that interfaces that disappear or appear after a door
+	is started will be removed from or added to the registration in the
+	loginbrokers.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">Doors
+	now also accept a hostname or FQDN for their </span></span></font></font></font><code>*.net.listen</code>
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">property.
+	When registering with a loginbroker, both the name and the resolved
+	IP address is published. The info-provider and the SRM will use this
+	name rather than doing a reverse lookup on the IP address as they
+	did before. If an IP address is used in the configuration, it is the
+	door than now performs a reverse lookup.</span></span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	SRM will prefer a TURL that retains the protocol family the SRM
+	client used. That is, for an IPv6 client an IPv6 TURL is preferred,
+	and for an IPv4 client an IPv4 TURL is preferred. The SRM will fall
+	back to the other protocol family if necessary. Note however that
+	TURLs still contain the host name as published by the doors.</span></font></font></font></p>
+	<h4 class="western"><a name="ontheflychecksumcalculationfornfsandxrootd"></a>
+	On the fly checksum calculation for NFS and xrootd</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Both
+	NFS and xrootd uploads now support calculating checksums during
+	upload when enabled in the pool’s checksum policy. This avoids the
+	long pause at the end of the upload that is usually caused by
+	calculating the checksum after the transfer.</span></font></font></font></p>
 	<h3 class="western">Admin service</h3>
 	<h4 class="western"><a name="adminshellgotmajorfacelift"></a>Admin
 	shell got major face lift</h4>
@@ -631,8 +963,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\?</font></code><font size="1" style="font-size: 8pt">
-						CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\?</font></code>
+						<font size="1" style="font-size: 8pt">CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Show help of shell
@@ -650,8 +982,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\h</font></code><font size="1" style="font-size: 8pt">
-						CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\h</font></code>
+						<font size="1" style="font-size: 8pt">CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Show help of command
@@ -660,8 +992,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\c</font></code><font size="1" style="font-size: 8pt">
-						CELL</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\c</font></code>
+						<font size="1" style="font-size: 8pt">CELL</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Connect to well-known
@@ -670,8 +1002,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\c</font></code><font size="1" style="font-size: 8pt">
-						CELL@DOMAIN</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\c</font></code>
+						<font size="1" style="font-size: 8pt">CELL@DOMAIN</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Connect to fully
@@ -680,8 +1012,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\c</font></code><font size="1" style="font-size: 8pt">
-						CELL USER</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\c</font></code>
+						<font size="1" style="font-size: 8pt">CELL USER</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Connect to cell as
@@ -699,8 +1031,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\l</font></code><font size="1" style="font-size: 8pt">
-						GLOB</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\l</font></code>
+						<font size="1" style="font-size: 8pt">GLOB</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">List all cells
@@ -717,8 +1049,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						CELL CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<font size="1" style="font-size: 8pt">CELL CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to cell.</font></p>
@@ -726,8 +1058,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						CELL1,CELL2 CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<font size="1" style="font-size: 8pt">CELL1,CELL2 CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to cell1 and
@@ -736,8 +1068,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						GLOB CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<font size="1" style="font-size: 8pt">GLOB CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to all cells
@@ -746,8 +1078,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn</font></code><font size="1" style="font-size: 8pt">
-						CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\sn</font></code>
+						<font size="1" style="font-size: 8pt">CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to pnfs
@@ -756,8 +1088,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sp</font></code><font size="1" style="font-size: 8pt">
-						CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\sp</font></code>
+						<font size="1" style="font-size: 8pt">CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to pool
@@ -766,8 +1098,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						PATH CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<font size="1" style="font-size: 8pt">PATH CMD</font></p>
 					</td>
 					<td width="489" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to all pools
@@ -776,8 +1108,8 @@ Marc
 				</tr>
 				<tr>
 					<td width="140" style="border: none; padding: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						PNFSID CMD</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<font size="1" style="font-size: 8pt">PNFSID CMD</font></p>
 					</td>
 					<td width="489" style="border: none; padding: 0in">
 						<p><font size="1" style="font-size: 8pt">Send CMD to all pools
@@ -950,15 +1282,13 @@ Marc
 			<tbody>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">flags ls</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">flags ls</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn flags ls</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\sn flags ls</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -968,18 +1298,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">flags remove</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">key</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">flags remove</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <em><font size="1" style="font-size: 8pt">key</font></em>
+												</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn flags remove</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						-</font><em><font size="1" style="font-size: 8pt">key</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">\sn flags remove</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <font size="1" style="font-size: 8pt">-</font><em><font size="1" style="font-size: 8pt">key</font></em>
+												</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><br/>
@@ -989,19 +1315,16 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">flags set</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">key</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">value</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">flags set</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <em><font size="1" style="font-size: 8pt">key</font></em>
+						<em><font size="1" style="font-size: 8pt">value</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn flags set</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						-</font><em><font size="1" style="font-size: 8pt">key</font></em><font size="1" style="font-size: 8pt">=</font><em><font size="1" style="font-size: 8pt">value</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">\sn flags set</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em>
+						<font size="1" style="font-size: 8pt">-</font><em><font size="1" style="font-size: 8pt">key</font></em><font size="1" style="font-size: 8pt">=</font><em><font size="1" style="font-size: 8pt">value</font></em>
+												</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><br/>
@@ -1027,15 +1350,13 @@ Marc
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><code><font size="1" style="font-size: 8pt">modify poolmode
-						enable</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">[,</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">…]</font></p>
+						enable</font></code> <em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">[,</font><em><font size="1" style="font-size: 8pt">pool</font></em>…<font size="1" style="font-size: 8pt">]</font></p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">,[</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">…]
-						</font><code><font size="1" style="font-size: 8pt">pool enable</font></code><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">,[</font><em><font size="1" style="font-size: 8pt">pool</font></em>…<font size="1" style="font-size: 8pt">]
+						</font><code><font size="1" style="font-size: 8pt">pool enable</font></code>
+												</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><br/>
@@ -1046,17 +1367,16 @@ Marc
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><code><font size="1" style="font-size: 8pt">modify poolmode
-						disable</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">[,</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">…][</font><em><font size="1" style="font-size: 8pt">code</font></em><font size="1" style="font-size: 8pt">
-						[</font><em><font size="1" style="font-size: 8pt">message</font></em><font size="1" style="font-size: 8pt">]]
+						disable</font></code> <em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">[,</font><em><font size="1" style="font-size: 8pt">pool</font></em>…<font size="1" style="font-size: 8pt">][</font><em><font size="1" style="font-size: 8pt">code</font></em>
+						<font size="1" style="font-size: 8pt">[</font><em><font size="1" style="font-size: 8pt">message</font></em><font size="1" style="font-size: 8pt">]]
 						[</font><em><font size="1" style="font-size: 8pt">options</font></em><font size="1" style="font-size: 8pt">]</font></p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">,[</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">…]
-						</font><code><font size="1" style="font-size: 8pt">pool disable</font></code><font size="1" style="font-size: 8pt">
-						[</font><em><font size="1" style="font-size: 8pt">code</font></em><font size="1" style="font-size: 8pt">
-						[</font><em><font size="1" style="font-size: 8pt">message</font></em><font size="1" style="font-size: 8pt">]][</font><em><font size="1" style="font-size: 8pt">options</font></em><font size="1" style="font-size: 8pt">]</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">,[</font><em><font size="1" style="font-size: 8pt">pool</font></em>…<font size="1" style="font-size: 8pt">]
+						</font><code><font size="1" style="font-size: 8pt">pool disable</font></code>
+						<font size="1" style="font-size: 8pt">[</font><em><font size="1" style="font-size: 8pt">code</font></em>
+						<font size="1" style="font-size: 8pt">[</font><em><font size="1" style="font-size: 8pt">message</font></em><font size="1" style="font-size: 8pt">]][</font><em><font size="1" style="font-size: 8pt">options</font></em><font size="1" style="font-size: 8pt">]</font></p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><br/>
@@ -1066,20 +1386,18 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">p2p</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">source</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">target</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">p2p</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<em><font size="1" style="font-size: 8pt">source</font></em>
+						<em><font size="1" style="font-size: 8pt">target</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">source</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">migration
-						cache -pnfsid=</font></code><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">target</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">source</font></em>
+						<code><font size="1" style="font-size: 8pt">migration cache
+						-pnfsid=</font></code><em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<em><font size="1" style="font-size: 8pt">target</font></em> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1090,15 +1408,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">p2p</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">p2p</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sp replicate</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						localhost</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\sp replicate</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<font size="1" style="font-size: 8pt">localhost</font></p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">The new form is
@@ -1107,15 +1424,13 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">pnfs map</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">path</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">pnfs map</font></code>
+						<em><font size="1" style="font-size: 8pt">path</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn pnfsidof</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">path</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\sn pnfsidof</font></code>
+						<em><font size="1" style="font-size: 8pt">path</font></em> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1141,16 +1456,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">repinfoof</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">repinfoof</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep ls $1</font></code><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <code><font size="1" style="font-size: 8pt">rep
+						ls $1</font></code> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1160,20 +1473,18 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">set deletable</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">set deletable</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sn flags set</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">-d=true</font></code><font size="1" style="font-size: 8pt"><br/>
-</font><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">ret set
-						cached $1</font></code><font size="1" style="font-size: 8pt"> </font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">\sn flags set</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<code><font size="1" style="font-size: 8pt">-d=true</font></code><font size="1" style="font-size: 8pt"><br/>
+</font><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<code><font size="1" style="font-size: 8pt">ret set cached $1</font></code>
+												</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">Note that neither form
@@ -1182,17 +1493,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">set sticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">set sticky</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep set
-						sticky $1 on</font></code><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <code><font size="1" style="font-size: 8pt">rep
+						set sticky $1 on</font></code> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1203,19 +1511,16 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">set sticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">set sticky</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em>
+												</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep set
-						sticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						on</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">pool</font></em> <code><font size="1" style="font-size: 8pt">rep
+						set sticky</font></code> <em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<font size="1" style="font-size: 8pt">on</font></p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">No equivalent command
@@ -1224,17 +1529,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">set unsticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">set unsticky</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep set
-						sticky $1 off</font></code><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <code><font size="1" style="font-size: 8pt">rep
+						set sticky $1 off</font></code> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1245,19 +1547,16 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">set unsticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">set unsticky</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em>
+												</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep set
-						sticky</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						off</font></p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">pool</font></em> <code><font size="1" style="font-size: 8pt">rep
+						set sticky</font></code> <em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<font size="1" style="font-size: 8pt">off</font></p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
 						<p><font size="1" style="font-size: 8pt">No equivalent command
@@ -1266,16 +1565,14 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">uncache</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font>
+						<p><code><font size="1" style="font-size: 8pt">uncache</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> 
 						</p>
 					</td>
 					<td width="382" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\sl</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">file</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep rm
-						-force $1</font></code><font size="1" style="font-size: 8pt"> </font>
+						<p><code><font size="1" style="font-size: 8pt">\sl</font></code>
+						<em><font size="1" style="font-size: 8pt">file</font></em> <code><font size="1" style="font-size: 8pt">rep
+						rm -force $1</font></code> 
 						</p>
 					</td>
 					<td width="298" style="border-top: none; border-bottom: 1px solid #000000; border-left: none; border-right: none; padding-top: 0in; padding-bottom: 0.02in; padding-left: 0in; padding-right: 0in">
@@ -1286,20 +1583,16 @@ Marc
 				</tr>
 				<tr>
 					<td width="451" style="border: none; padding: 0in">
-						<p><code><font size="1" style="font-size: 8pt">uncache</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">uncache</font></code>
+						<em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+						<code><font size="1" style="font-size: 8pt">-target=</font></code><em><font size="1" style="font-size: 8pt">pool</font></em>
+												</p>
 					</td>
 					<td width="382" style="border: none; padding: 0in">
-						<p><code><font size="1" style="font-size: 8pt">\s</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pool</font></em><font size="1" style="font-size: 8pt">
-						</font><code><font size="1" style="font-size: 8pt">rep rm
-						-force</font></code><font size="1" style="font-size: 8pt">
-						</font><em><font size="1" style="font-size: 8pt">pnfsid</font></em><font size="1" style="font-size: 8pt">
-						</font>
-						</p>
+						<p><code><font size="1" style="font-size: 8pt">\s</font></code>
+						<em><font size="1" style="font-size: 8pt">pool</font></em> <code><font size="1" style="font-size: 8pt">rep
+						rm -force</font></code> <em><font size="1" style="font-size: 8pt">pnfsid</font></em>
+												</p>
 					</td>
 					<td width="298" style="border: none; padding: 0in">
 						<p><font size="1" style="font-size: 8pt">No equivalent command
@@ -1321,6 +1614,14 @@ Marc
 	admin shell disables all styling: No welcome message, no prompt, no
 	echo, no color highlighting, no command history. This makes it much
 	easier to script the admin shell.</span></font></font></font></p>
+	<h4 class="western"><a name="adminshellsupportsctrl-c"></a>Admin
+	shell supports Ctrl-C</h4>
+	<p>The Ctrl-C key combination may now be used to unblock the shell
+	and make it available to read the next command. The default timeout
+	has been increased to 5 minutes as pressing Ctrl-C is now preferred.</p>
+	<p>Note that pressing Ctrl-C does not actually cancel the execution
+	of the command. The key combination merely cause the shell to stop
+	waiting for the result.</p>
 	<h4 class="western"><a name="adminshellautomaticallycreateshistoryfile"></a>
 	Admin shell automatically creates history file</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Admin
@@ -1544,6 +1845,166 @@ Marc
 	errors. Doors like DCAP, NFS and FTP make use of these error codes
 	to decide whether to retry requests or which error codes to send to
 	clients.</span></font></font></font></p>
+	<h3 class="western" style="margin-top: 0.1in; margin-bottom: 0.08in"><a name="spacemanagerchangesauthorizationpolicyforunownedreservations"></a>
+	<span style="display: inline-block; border: none; padding: 0in"><strike><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Space
+	manager changes authorization policy for unowned reservations</span></font></font></strike></font></h3>
+	<p><strike>In previous releases, unowned reservations could be
+	released by anybody. Since this is unlikely to be desirable, this
+	release changes the semantics such that reservations without an
+	owner can only be released by the admin.</strike></p>
+	<h3 class="western"><a name="srmenableshistoryloggingbydefault"></a><strike>SRM
+	enables history logging by default</strike></h3>
+	<p><strike>The SRM supports writing a detailed log of all request
+	state changes to the SRM database. This information is very valuable
+	when one wants to reconstruct the events related to a transfer, for
+	instance, when debugging why a particular transfer failed.</strike></p>
+	<p><strike>In previous releases this feature was disabled by default
+	due to fear that it would overload the SRM database. Recent releases
+	have however improved database performance in SRM to the point that
+	we now change to enabling history logging by default.</strike></p>
+	<p><strike>At the same time we changed the default for when data is
+	persistet to the database. This means that although all state
+	transitions are by default recorded in the database, the database is
+	not necessarily updated upon every state transition. This further
+	reduces the database overhead of history logging.</strike></p>
+	<h3 class="western"><a name="sitespecificsrmpingattributes"></a><strike>Site
+	specific srmPing attributes</strike></h3>
+	<p><strike>The SRM protocol allows the srmPing reply to contain site
+	specific key-value pairs. With this release, custom key-value pairs
+	may be added in the dCache configuration using the
+	</strike><code><strike>srm.ping-extra-info</strike></code><strike>
+	properties.</strike></p>
+	<h3 class="western"><a name="transfermanagersserviceremovesruntimedatabaseconfiguration"></a>
+	<strike>Transfer managers service removes runtime database
+	configuration</strike></h3>
+	<p><strike>The admin commands </strike><code><strike>set dbUrl</strike></code><strike>,
+	</strike><code><strike>set dbUser</strike></code><strike> and </strike><code><strike>set
+	dbpass</strike></code><strike> have been dropped.</strike></p>
+	<h3 class="western"><a name="webadminhtmlcontainsdcacheversion"></a><strike>Webadmin
+	HTML contains dCache version</strike></h3>
+	<p><strike>The webadmin now includes a meta tag reporting the dCache
+	version.</strike></p>
+	<h3 class="western"><a name="webadminfeaturesimprovednavigationbar"></a>
+	<strike>Webadmin features improved navigation bar</strike></h3>
+	<p><strike>The navigation bar now disables the links to disabled
+	pages.</strike></p>
+	<h3 class="western"><a name="webadminnolongerexportstheinfoservice"></a>
+	<strike>Webadmin no longer exports the info service</strike></h3>
+	<p><strike>The info service can no longer be access through
+	webadmin. The info service is still exposed through the /info path
+	of the httpd service and this is the preferred interface for scripts
+	and other services to query the info service.</strike></p>
+	<h3 class="western"><a name="updatedhttpdserviceconfiguration"></a><strike>Updated
+	httpd service configuration</strike></h3>
+	<p><strike>The httpd service has been heavily refactored. The </strike><code><strike>set
+	update</strike></code><strike> command that was lost in previous
+	releases is once again exposed in the admin shell. The arguments to
+	the ‘set webapp’ command have changed, which means that sites
+	having a custom httpd.conf file likely have to adjust the
+	configuration on update.</strike></p>
+	<p><strike>The </strike><code><strike>httpd.container.webapps.tmp-dir</strike></code><strike>
+	propery is obsolete as WAR files are no longer unpacked.</strike></p>
+	<h3 class="western"><a name="webdavdoorsalwaysusejglobusforhttps"></a>
+	<strike>WebDAV doors always use JGlobus for https</strike></h3>
+	<p><strike>The WebDAV door previously had the choice of two
+	different https implementations: The plain </strike><code><strike>https</strike></code><strike>
+	setting would use Java’s TLS implementation, while the
+	</strike><code><strike>https-jglobus</strike></code><strike> setting
+	would use the TLS implementation for JGlobus.</strike></p>
+	<p><strike>In recent years, the two choices actually both used the
+	TLS implementation bundled with Java. The difference between the two
+	was merely how they dealt with certificate handling and internal
+	abstractions. In dCache 2.11, the two code bases were further
+	consolidated to the point that in this release we adopt JGlobus
+	certificate handling for the plain </strike><code><strike>https</strike></code><strike>
+	setting. The </strike><code><strike>https-jglobus</strike></code><strike>
+	setting is deprecated.</strike></p>
+	<p><strike>One consequence is that the WebDAV door now uses the
+	certificates in /etc/grid-security/ rather than those imported using
+	the </strike><code><strike>dcache import</strike></code><strike>
+	commands.</strike></p>
+	<p><strike>One of the benefits of the JGlobus certificate handling
+	is that it supports VOMS attributes.</strike></p>
+	<h3 class="western"><a name="webdavdoorsupportsparameteriseddirectorytemplates"></a>
+	<strike>WebDAV door supports parameterised directory templates</strike></h3>
+	<p><strike>The HTML generated by the WebDAV door is cusomizable
+	using a templating language. Starting with this release,
+	configuration properties prefixed with </strike><code><strike>webdav.templates.config</strike></code><strike>
+	are exposed to the template language. Several such properties have
+	been predefined. Consult the information in the </strike><code><strike>webdav.properties</strike></code><strike>
+	file for details.</strike></p>
+	<p><strike>Sites that have already customized the template will
+	likely have to update the template.</strike></p>
+	<h3 class="western"><a name="webdavblocksaccesstofilesbeinguploaded"></a>
+	<strike>WebDAV blocks access to files being uploaded</strike></h3>
+	<p><strike>When generating a directory listing, the WebDAV door now
+	greys out files that are still being uploaded, preventing the user
+	from clicking a download link that would fail anyway.</strike></p>
+	<p><strike>Sites that have customized the HTML template will likely
+	have to update the template.</strike></p>
+	<h3 class="western"><a name="newthreadingmodelforhttpandxrootdmovers"></a>
+	<strike>New threading model for HTTP and xrootd movers</strike></h3>
+	<p><strike>The threading model of HTTP and xrootd movers has changed
+	due to an upgrade to the Netty 4 I/O framework. Socket I/O and disk
+	I/O are now served by the same threads. The
+	</strike><code><strike>pool.mover.http.disk-threads</strike></code><strike>
+	property is deprecated and has been replaced by
+	</strike><code><strike>pool.mover.http.threads</strike></code><strike>.
+	</strike><code><strike>pool.mover.http.socket-threads</strike></code><strike>
+	is marked as forbidden, while </strike><code><strike>pool.mover.http.memory-per-connection</strike></code><strike>
+	and </strike><code><strike>pool.mover.http.memory</strike></code><strike>
+	are marked as obsolete.</strike></p>
+	<p><strike>Xrootd doors are build on the same Netty I/O frame works
+	as the HTTP and xrootd movers. The upgrade to Netty 4 has caused the
+	</strike><code><strike>xrootd.max-total-memory-size</strike></code><strike>
+	and </strike><code><strike>xrootd.max-channel-memory-size</strike></code><strike>
+	to be obsolete.</strike></p>
+	<h3 class="western"><a name="thirdpartyxrootdpluginshavetobeportedtonetty4"></a>
+	<strike>Third party xrootd plugins have to be ported to Netty 4</strike></h3>
+	<p><strike>Any third party channel handler plugin has to be ported
+	to Netty 4 and xrootd4j 2 before it is compatible with dCache 2.12.
+	Please contact the third party vendor for further details.</strike></p>
+	<p><strike>Information to developers: If you develop channel handler
+	plugins, it is of utmost importance that your plugins do not perform
+	blocking operations on the Netty threads. Any blocking operation has
+	to be offloaded to a thread pool maintained by the plugin. Please
+	contact support@dcache.org for details.</strike></p>
+	<h3 class="western"><a name="moreuniformaccesslogs"></a><strike>More
+	uniform access logs</strike></h3>
+	<p><strike>Most doors in dCache support generating a so called
+	access log that records any interaction with clients talking to the
+	doors. The logs share many similarities, but used slightly different
+	formatting and attribute names for the same concepts. This has now
+	been cleaned up. If you developed parsers for the access logs, you
+	most likley have to update these.</strike></p>
+	<h3 class="western"><a name="compresseventslogs"></a><strike>Compress
+	events logs</strike></h3>
+	<p><strike>Event logs are a debugging feature that record low-level
+	events in an easy to parse format. Event logs are disabled by
+	default. If enabled, the logs are rotated daily and starting with
+	this release the rotated logs are automatically compressed.</strike></p>
+	<h3 class="western"><a name="localizedtimestampsinpinboardlog"></a><strike>Localized
+	time stamps in pinboard log</strike></h3>
+	<p><strike>Timestamps in the in-memory pinboard log used to follow a
+	12 hour format. The format has now been localized, meaning it will
+	follow the conventions of the current local.</strike></p>
+	<h3 class="western"><a name="renamedandimprovedwait-for-cellsscript"></a>
+	<strike>Renamed and improved wait-for-cells script</strike></h3>
+	<p><strike>The wait-for-cells script uses the info service to
+	determine whether the supplied list of cells is currently running.
+	If not, the script will wait a defined period for the cells to
+	appear before terminating with an error. This release improces the
+	script, strips the .sh suffix and moves it to </strike><code><strike>/usr/sbin/</strike></code><strike>.</strike></p>
+	<h3 class="western"><a name="improvedbashcompletionscript"></a><strike>Improved
+	bash completion script</strike></h3>
+	<p><strike>The script implementing bash completion for the </strike><code><strike>dcache</strike></code><strike>
+	command has been extended and now supports all sub-commands.</strike></p>
+	<h3 class="western"><a name="updatedthirdpartylibraries"></a><strike>Updated
+	third party libraries</strike></h3>
+	<p><strike>A large number of third party libraries have been
+	updated. The improvements in those libraries are too many to list
+	here, although it many cases not immediately apparent when using
+	dCache.</strike></p>
 	<h3 class="western">InfoProvider changes</h3>
 	<h4 class="western"><a name="infoprovidersupportsconfigurableservicenames"></a>
 	Info provider supports configurable service names</h4>
@@ -1559,6 +2020,16 @@ Marc
 	provider now adds a </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>GLUE2EntityCreationTime</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">attribute
 	to all the GLUE 2 entities it creates.</span></font></font></font></p>
+	<h4 class="western"><a name="networkinterfacescopepublished"></a>Network
+	interface scope published</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	info service enumerates the network interfaces of all doors.
+	Previously these interfaces were ordered to list an external
+	interface first. With this release, the scope of the interface (e.g.
+	global, site local, link local, etc). is included instead.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	info-provider is updated to make use of the scope to only publish
+	global network interface and to export all of them.</span></font></font></font></p>
 	<h3 class="western">PinManager changes</h3>
 	<h4 class="western"><a name="pinmanagerprovidesbettererrormessages"></a>
 	Pinmanager provides better error messages</h4>
@@ -1605,17 +2076,151 @@ Marc
 	selection requests in doors may now be asynchronous, meaning the
 	door does not need to maintain a thread for the duration of pool
 	selection. This is currently only utilized by the FTP door.</span></font></font></font></p>
-	<h4 class="western"><a name="poolhsmcommandsprovidehelpfulerrormessages"></a>
-	Pool HSM commands provide helpful error messages</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Thanks
+	<h4 class="western"><span style="text-decoration: none">Pool
+	improvements</span></h4>
+	<p style="text-decoration: none">Some pool error messages have been
+	expanded slightly to give some contextual information and to
+	distinguish between otherwise identical errors.</p>
+	<p style="text-decoration: none">The migration module is idempotent,
+	which means running the same command twice has the same affect as
+	running it once, assuming no pool has gone offline between running
+	the command. While being idempotent is a useful feature, sometimes
+	one might want multiple copies of a file, which simply running the
+	migration module command multiple times does not achieve.</p>
+	<p><span style="text-decoration: none">From</span><span style="text-decoration: none">
+	dCache v2.1</span><span style="text-decoration: none">1</span><span style="text-decoration: none">,
+	the migration module commands now support the </span><code><span style="text-decoration: none">-replicas</span></code><span style="text-decoration: none">
+	option. This allows the admin to specify the desired number of
+	replicas. The pool will then create that number of replicas
+	sequentially.</span></p>
+	<p style="text-decoration: none">Previously, the HSM interface
+	processed all HSM requests sequentially: one at a time, using a
+	single core. This is particularly bad for staging requests as
+	preparing the pool for the staged file may require IO. From dCache
+	2.11, the HSM now processes requests concurrently, which allows CPU
+	and IO activity to overlap and spreads this load over multiple
+	cores.</p>
+	<p><span style="text-decoration: none">The output from admin
+	commands </span><code><span style="text-decoration: none">rh ls</span></code><span style="text-decoration: none">,
+	</span><code><span style="text-decoration: none">st ls</span></code><span style="text-decoration: none">
+	and </span><code><span style="text-decoration: none">rm ls</span></code><span style="text-decoration: none">
+	are now sorted by creation time.</span></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Previously,
+	just before a pool starts accepting a new file, it will request the
+	expected checksum from pnfsmanager. In the majority of cases there
+	is no checksum, so this slows down dCache. </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">From
+	dCache</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	2.11, this step is skipped; uploads are now (slightly) faster. A
+	client may still supply the file’s checksum prior to upload (using
+	FTP) and dCache will verify the checksum once the upload has
+	completed.</span></font></font></font></p>
+	<h4 class="western">Pool HSM commands provide helpful error messages</h4>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Thanks
 	to Onno Zweers from SARA for contributing a patch that allows the
 	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>hsm
-	set</font></font></font></code><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>hsm
-	unset</font></font></font></code><font color="#656974"> </font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">commands
-	to provide more helpful error messages.</span></font></font></font></p>
-	<h3 class="western"><a name="Chimera / NameSpace changes|outline"></a>
-	Chimera / NameSpace changes</h3>
+	set</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	and </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>hsm
+	unset</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	commands to provide more helpful error messages.</span></font></font></font></p>
+	<h4 class="western"><a name="automaticgapcalculationforsmallpools"></a>
+	Automatic gap calculation for small pools</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Pools
+	have a gap setting that reduces the risk of running out of space
+	during uploads. Once less space than the gap is free, pools will no
+	longer accept new files. In previous releases, small pools less than
+	the size of the default gap would be inaccessible, often leading to
+	confusion during testing. With this release, small pools
+	automatically reduce the gap.</span></font></font></font></p>
+	<h4 class="western"><a name="improvednearlinestoragespi"></a>Improved
+	nearline storage SPI</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	nearline storage service provider interface has been enhanced to
+	allow nearline storage drivers to query the logical path of a file
+	being flushed. The interface has also been extended such that it is
+	easier to report error codes on failures.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	packaging of the SPI has been changed to make it easier to develop
+	third party drivers without having to depend on the entire dCache
+	code base.</span></font></font></font></p>
+	<h4 class="western"><a name="improvednetworkinterfaceselectioninpools"></a>
+	Improved network interface selection in pools</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	logic used to select a network interface for a transfer has been
+	improved. This in particular affects partially multi-stacked
+	installations.</span></font></font></font></p>
+	<h4 class="western"><a name="consistentcsminfooutput"></a>Consistent
+	csm info output</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">With
+	this release, the output format of the</span></span></font></font></font>
+	<code>csm info</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">command
+	in pools is consistent with the option values of the </span></font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><code>csm
+	set</span></font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">
+	command.</span></span></font></font></font></p>
+	<h4 class="western"><a name="updateddefaultchecksumpolicyfornewpools"></a>
+	Updated default checksum policy for new pools</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Newly
+	created pools now default to on-transfer checksumming rather than
+	on-write. For large files, the on-write checksum policy often leads
+	to timeouts and throughput issues.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	on-restore policy is now enabled by default.</span></font></font></font></p>
+	<h4 class="western"><a name="explicitportrangeforxrootdandhttpmovers"></a>
+	Explicit port range for xrootd and http movers</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">The
+	new configuration properties </span></span></font></font></font><code>pool.mover.http.port.{min,max}</code>
+	and <code>pool.mover.xrootd.port.{min,max}</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">allow
+	the port range for HTTP and xrootd to be controlled.</span></span></font></font></font></p>
+	<h4 class="western"><a name="precomputedrepositorystatistics"></a>Precomputed
+	repository statistics</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">The
+	pool </span></span></font></font></font><code>rep ls -s</code>
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><span style="text-decoration: none"><font color="#656974">command
+	used to recalculated per storage group statistics on every
+	invocation. For large pools this was quite slow, leading to timeouts
+	in the admin shell and in the statistics service. With this release
+	the result is precomputed.</span></span></font></font></font></p>
+	<h4 class="western">Much improved support for control channel free
+	protocols</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">dCache
+	was born with protocols having seperate control channel and data
+	channels. This has proven to be challenge for protocols like HTTP
+	and xrootd that do not maintain a control channel to the door for
+	the duration of the transfer. In previous releases, there was no way
+	for clients using these protocols to know whether post-processing
+	failed or when it completed. Thus a client would be unaware of e.g.
+	checksum failures or failures to register a file in Chimera, and a
+	client that queried the door directly after it completed uploading
+	would typically be met with an error.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Starting
+	with this release, xrootd and http uploads will block until
+	post-processing has completed. Any errors are propagated back to the
+	client by the pool, and once the client is disconnected, it is
+	guaranteed that the file is fully registered in Chimera.</span></font></font></font></p>
+	<h4 class="western"><a name="reducedmemoryconsumptioninpoolswithberkeleydbbackend"></a>
+	Reduced memory consumption in pools with Berkeley DB backend</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	memory consumption of pools using the Berkeley DB backend has been
+	drastically reduced. The on-disk representation is unchanged.</span></font></font></font></p>
+	<h4 class="western"><a name="poolmanagerdropsobsoleteconfigurationcommand"></a>
+	Pool manager drops obsolete configuration command</h4>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	obsolete <code>psu set linkGroup attribute</code> command has been
+	removed. The command had no effect. Sites are encouraged to check
+	the pressence of this command in their poolmanager.conf file before
+	updating. If pressent, the command can be removed by running <code><font face="Roboto, Helvetica, sans-serif">save</font></code>
+	in the poolmanager service.</span></font></font></font></p>
+	<h3 class="western">Chimera / NameSpace service</h3>
+	<h4 class="western" style="text-decoration: none">pnfsmanager
+	improvements</h4>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">As
+	part of the general shutdown improvements, during shutdown the
+	pnfsmanager service will reject all queued requests and return a “No
+	Route To Cell” error. Requests that pnfsmanager has started
+	processing are given 500 ms to complete before being forcefully
+	terminated. This improvement was introduced in dCache 2.11.</span></font></font></font></p>
 	<h4 class="western"><a name="chimeracleansoldleakedtaginodesuponupgrade"></a>
 	Chimera cleans old leaked tag inodes upon upgrade</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">A
@@ -1647,13 +2252,20 @@ Marc
 	of the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service
 	has been extended to provide timing information for Chimera calls.</span></font></font></font></p>
-	<h3 class="western">Door changes</h3>
-	<h4 class="western">Unified mover timeout handling in doors</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Doors
-	have several timeouts related to starting a mover on a pool, however
-	the precise semantics were not unified. With this version, all doors
-	use common timeout concepts for pool selection, mover creation and
-	mover queuing.</span></font></font></font></p>
+	<h4 class="western"><a name="chimerafileattributeaccessoptimized"></a>
+	Chimera file attribute access optimized</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This
+	release optimizes how file attributes are updated in Chimera. This
+	change reduces database load and latency on such updates.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Permission
+	checks have been altered to always allow the owner of a file to
+	update its attributes.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
+	previous releases, the last access time in Chimera was updated by
+	pools when a pool is accessed. With this release, the atime is
+	maintained by doors. Besides being a more correct implementation of
+	atime, the new implementation is faster.</span></font></font></font></p>
+	<h3 class="western">SRM service</h3>
 	<h4 class="western"><a name="timinggaugessupportasynchronousprocessing"></a>
 	Timing gauges support asynchronous processing</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
@@ -1664,6 +2276,138 @@ Marc
 	faster than they really are. The gauges have now been extended to
 	support asynchronous processing and the measured time now reflects
 	the true processing time of such request.</span></font></font></font></p>
+	<h4 class="western"><a name="scopeddoorselectioninsrm"></a>Scoped
+	door selection in SRM</h4>
+	<p>From dCache release 2.12, the SRM tries to take where the client
+	connected from into account when it selects a door.</p>
+	<p>The selection logic has been modified such that it will select a
+	network interface with the smallest possible scope as big as the
+	scope of the interface the client connected over. E.g. if the client
+	connected on a network interface with global scope, the SRM will
+	select a door with global scope. If the client connected over a site
+	local interface, the SRM will prefer a door with a site-local
+	interface, but will fall back to selecting an interface with global
+	scope if necessary.</p>
+	<h4 class="western"><strike><span style="text-decoration: none">srm
+	</span></strike><span style="text-decoration: none">¿?¿?</span></h4>
+	<p><strike><span style="text-decoration: none">With dCache v2.11,
+	the srm service now includes a self-throttling behaviour when
+	clients make more requests that the database can cope with.
+	Previously, when overloaded, all database updates were dropped and a
+	message like </span></strike><code><strike><span style="text-decoration: none">Persistence
+	of request &lt;request&gt; skipped, queue is too long</span></strike></code><strike><span style="text-decoration: none">
+	is logged. The result is that the database could hold incomplete or
+	inaccurate information about SRM activity.</span></strike></p>
+	<p style="text-decoration: none"><strike>Such inaccuracy was
+	acceptable as the database was used for debugging information.
+	However, with the adoption of a separate upload directory and some
+	support for recovering user activity after a restart, this is no
+	longer true. Moreover, such debugging information is likely very
+	useful when understanding any unexpected behaviour during an
+	overload situation, so needs to have some accuracy in particular
+	under such conditions.</strike></p>
+	<p style="text-decoration: none"><strike>SRM database updates
+	naturally fall into two types: major and minor. Major updates record
+	new requests and transitions to a final state (SUCCESS, FAILURE,
+	CANCELLED); minor updates record changes to some non-final state. In
+	an overload situation, minor updates may be dropped but major
+	updates will always be processed. If necessary, processing the SRM
+	request will be delayed so that major updates are stored. This has a
+	secondary effect of creating a back-pressure on clients, slowing
+	them down and allowing the srm service to recover.</strike></p>
+	<p><strike><span style="text-decoration: none">The admin command </span></strike><code><strike><span style="text-decoration: none">ls</span></strike></code><strike><span style="text-decoration: none">
+	and </span></strike><code><strike><span style="text-decoration: none">ls
+	completed</span></strike></code><strike><span style="text-decoration: none">
+	have been refactored. There is now a single command </span></strike><code><strike><span style="text-decoration: none">ls</span></strike></code><strike><span style="text-decoration: none">
+	that accepts the option </span></strike><code><strike><span style="text-decoration: none">-completed=&lt;n&gt;</span></strike></code><strike><span style="text-decoration: none">
+	to limit the number of completed operations.</span></strike></p>
+	<h5 class="western" style="text-decoration: none"><a name="closingsrmconnections"></a>
+	<strike>Closing SRM connections</strike></h5>
+	<p style="text-decoration: none"><strike>With the adoption of Jetty
+	v9, the GSI implementation has been rewritten to use Java’s
+	built-in SSL support in a more direct fashion. The most immediate
+	effect of this is that, by default, the shutdown sequence of SSL and
+	GSI connections has changed. Before, the server would simply close
+	its end of the network connection; now, the server issues a CLOSE
+	alert that notifies the client of the impending close before closing
+	its end of the connection.</strike></p>
+	<p style="text-decoration: none"><strike>Sending a CLOSE alert is
+	part of the SSL v3 and subsequent TLS protocol specifications.
+	Previous versions of dCache were in error by not sending such
+	alerts.</strike></p>
+	<p style="text-decoration: none"><strike>Although most SSL/TLS
+	clients expect the CLOSE alert, the dCache SRM clients (prior to
+	v2.10.7) considers any alert as an indicator that the operation has
+	failed. Depending on the client configuration, it might or might not
+	retry the operation several times if this happens. In either case,
+	the return code and output will reflect a failed operation, whereas
+	the operation may have succeeded.</strike></p>
+	<p style="text-decoration: none"><strike>This has been fixed with
+	SRM-client release v2.10.7: this version accepts the CLOSE alert but
+	does not require it. It is compatible with dCache v2.11 and earlier
+	versions.</strike></p>
+	<p><strike><span style="text-decoration: none">To allow a smooth
+	transition, dCache includes the </span></strike><code><strike><span style="text-decoration: none">srm.enable.legacy-close</span></strike></code><strike><span style="text-decoration: none">
+	configuration property. When set to </span></strike><code><strike><span style="text-decoration: none">true</span></strike></code><strike><span style="text-decoration: none">
+	(the default) the srm service will close connections without first
+	issuing the CLOSE alert, in keeping with previous dCache behaviour.</span></strike></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><strike>Future
+	versions of dCache will change the default and eventually remove
+	this option. Therefore sites are invited to upgrade their clients.</span></font></font></font></strike></p>
+	<h3 class="western">nfs service</h3>
+	<p style="text-decoration: none"><strike>nfs – DCACHE 2.11 TO
+	REVIEW</strike></p>
+	<p style="text-decoration: none"><strike>The NFS door and mover now
+	shows correct units, nanoseconds (ns), when showing performance
+	statistics for the different NFS operations.</strike></p>
+	<p><strike><span style="text-decoration: none">The database query
+	used to gather information for </span></strike><code><strike><span style="text-decoration: none">df</span></strike></code><strike><span style="text-decoration: none">
+	command on an NFS mount has been improved. However, this remains an
+	expensive operation.</span></strike></p>
+	<p style="text-decoration: none"><strike>The NFS door and mover are
+	updated to nfs4j v0.9.1. This brings the following improvements:</strike></p>
+	<ul>
+		<li/>
+<p><strike><span style="text-decoration: none">Support for
+		the </span></strike><code><strike><span style="text-decoration: none">all_root</span></strike></code><strike><span style="text-decoration: none">
+		export option. This treats all requests from the specified client
+		machines as having come from the root user. Created files and
+		directories have the same ownership as the parent directory.</span></strike></p>
+		<li/>
+<p style="text-decoration: none"><strike>We ensure that file
+		attributes (e.g., file size) are always up-to-date. Previously,
+		zero file size was reported for a short period after closing a file
+		written through NFS.</strike></p>
+		<li/>
+<p style="text-decoration: none"><strike>Some performance
+		boosts when checking filenames.</strike></p>
+		<li/>
+<p style="text-decoration: none"><strike>Make deletes through
+		NFS v3 faster.</strike></p>
+	</ul>
+	<h4 class="western"><a name="nfsdoorsusenfstoaccesspooldata"></a>NFS
+	doors use NFS to access pool data</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">An
+	NFS door can act as a data-proxy between the NFS client and the
+	pools. In previous releases, the NFS door internally used the DCAP
+	protocol between the door and pools. Starting with this release, NFS
+	doors use the NFS 4 protocol instead. The use of NFS provides more
+	robust proxy support in case of network failures.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">As
+	part of this change, the lifetime of NFS movers has changed.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Additionally,
+	NFS has seen many performance improvements in this release.</span></font></font></font></p>
+	<h4 class="western"><a name="newnfsexportoptions"></a>New NFS export
+	options</h4>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
+	a</span></font></font></font> <code>nopnfs</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">export
+	option to doors to force the use of proxy mode.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anonuid</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	and </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anongid</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	to map all accesses to a particular UID and GID, e.g. </span></font></font></font><code>/data
+	hostA(rw,all_squash,anonuid=17,anongid=18)</code>.</p>
 	<h4 class="western">New admin commands for NFS service</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Previous
 	versions showed information about all transfers, pools and clients
@@ -1756,6 +2500,174 @@ Marc
 	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>&lt;version&gt;</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">is
 	the installed dCache version.</span></font></font></font></p>
+	<h3 class="western" style="text-decoration: none">alarms service</h3>
+	<h4 class="western"><a name="embeddablealarmsservice"></a>Embeddable
+	alarms service</h4>
+	<p>Threading issues preventing the alarm service from running in the
+	same domain as other services have been corrected so that it is now
+	safe to do so. Two new properties have been added:</p>
+	<dl>
+		<dt>alarms.limits.workers 
+		</dt><dd>
+		Number of worker threads for processing incoming logging events. 
+		</dd><dt>
+		alarms.db.alarms-only 
+		</dt><dd style="margin-bottom: 0.2in">
+		Only store alarms to the persistent store 
+		</dd></dl>
+	<h4 class="western">
+	Alarms service improvements</h4>
+	<p style="text-decoration: none">During the transition from 2.10 to
+	2.13, the alarms service has received substantial improvements. Most
+	relevant improvements were performed on dCache 2.11.</p>
+	<p><span style="text-decoration: none">A domain may now host both
+	the alarm service and other services. As a consequence, the
+	alarm-specific </span><code><span style="text-decoration: none">logback-server.xml</span></code><span style="text-decoration: none">
+	file (located in the </span><code><span style="text-decoration: none">/var/lib/dcache/alarms/</span></code><span style="text-decoration: none">
+	directory for RPM packages) has been removed. As log messages
+	generated by the alarm service are handled in the same fashion as
+	other services, the </span><code><span style="text-decoration: none">service.log</span></code><span style="text-decoration: none">
+	file has also been removed.</span></p>
+	<p style="text-decoration: none">Alarm definitions are now either
+	predefined or custom. Predefined alarms are automatically generated
+	within dCache without requiring a match against some regular
+	expression; these are the alerts defined by the dCache developers.
+	Custom alarms are those that are must match some regular
+	expressions; these are defined by the admin and are comparable to
+	the alarms defined in earlier dCache releases.</p>
+	<p><span style="text-decoration: none">All predefined alarms are
+	sent at the ERROR level, so it is not necessary to set
+	</span><code><span style="text-decoration: none">dcache.log.level.remote</span></code><span style="text-decoration: none">
+	to below this level for the alarm service to receive all predefined
+	alarms. It may still be necessary to adjust this property if custom
+	alarms match against messages logged at a lower threshold. While
+	this is supported, the same performance caveats exist as with
+	earlier releases.</span></p>
+	<p><span style="text-decoration: none">It is no longer necessary to
+	mirror the </span><code><span style="text-decoration: none">alarms-custom-definitions.xml</span></code><span style="text-decoration: none">
+	file between the alarms and httpd services. However, when using XML
+	storage, the requirement to provide some shared storage between the
+	nodes hosting alarm and httpd services continues.</span></p>
+	<p style="text-decoration: none">The structure of the custom alarm
+	definition or filter has been simplified. It now consists only of
+	the following elements:</p>
+	<ol>
+		<li/>
+<p style="margin-bottom: 0in; text-decoration: none">type
+		name 
+		</p>
+		<li/>
+<p style="margin-bottom: 0in; text-decoration: none">keyWords
+				</p>
+		<li/>
+<p style="margin-bottom: 0in; text-decoration: none">regex 
+		</p>
+		<li/>
+<p style="margin-bottom: 0in; text-decoration: none">regexFlags
+				</p>
+		<li/>
+<p style="margin-bottom: 0in; text-decoration: none">matchException
+				</p>
+		<li/>
+<p style="text-decoration: none">depth 
+		</p>
+	</ol>
+	<p style="text-decoration: none">Note that the predefined Severity
+	level, along with logger and thread ids, have been removed as filter
+	attributes.</p>
+	<p><span style="text-decoration: none">When an alarm fires, it is
+	assigned one of four priorities (these replace the severity concept
+	in earlier versions). In decending order, these are </span><code><span style="text-decoration: none">critical</span></code><span style="text-decoration: none">,
+	</span><code><span style="text-decoration: none">high</span></code><span style="text-decoration: none">,
+	</span><code><span style="text-decoration: none">moderate</span></code><span style="text-decoration: none">
+	and </span><code><span style="text-decoration: none">low</span></code><span style="text-decoration: none">.
+	By default, all alarms have </span><code><span style="text-decoration: none">critical</span></code><span style="text-decoration: none">
+	priority. This default priority may be altered in the admin
+	interface and individual alarms may be assigned a lower priority
+	through the priority map.</span></p>
+	<p><span style="text-decoration: none">The priority map is stored in
+	the </span><code><span style="text-decoration: none">alarms-priority.properties</span></code><span style="text-decoration: none">
+	file, which is located in the </span><code><span style="text-decoration: none">/var/lib/dcache/alarms</span></code><span style="text-decoration: none">
+	directory in RPM packages. The priority map may be adjusted either
+	by editing this file directly (and requesting dCache reloading it)
+	or via the admin interface.</span></p>
+	<p style="text-decoration: none">Note that, while there is still a
+	Severity column in the database, it is no longer used.</p>
+	<p><span style="text-decoration: none">The previous dCache shell
+	commands to add, modify, remove and send alerts are still present.
+	Their options have been modified slightly to reflect changes in this
+	release. There is a new </span><code><span style="text-decoration: none">dcache
+	alarm list</span></code><span style="text-decoration: none">
+	command. This lists all predefined alarms.</span></p>
+	<p style="text-decoration: none">The alarm service is now a
+	well-known cell by default.</p>
+	<p><span style="text-decoration: none">The alerts admin commands
+	have been extended to allow creating custom alerts and assigning
+	priority to alerts. The commands </span><code><span style="text-decoration: none">predefined
+	ls</span></code><span style="text-decoration: none"> and </span><code><span style="text-decoration: none">send</span></code><span style="text-decoration: none">
+	have also been added to the admin interface; these behave as the
+	similarly named </span><code><span style="text-decoration: none">dcache</span></code><span style="text-decoration: none">
+	shell commands.</span></p>
+	<p><span style="text-decoration: none">The optional alarm cleaner
+	daemon now runs as part of the alarms service, not in the httpd
+	service. The default values for its properties have been moved from
+	</span><code><span style="text-decoration: none">httpd.properties</span></code><span style="text-decoration: none">
+	to </span><code><span style="text-decoration: none">alarms.properties</span></code><span style="text-decoration: none">
+	and renamed accordingly.</span></p>
+	<p><span style="text-decoration: none">There are a number of new and
+	modified alarms properties which are documented in the
+	</span><code><span style="text-decoration: none">alarms.properties</span></code><span style="text-decoration: none">
+	defaults file. Most significant of these are those for enabling
+	email notification, which no longer requires direct editing of
+	logback configuration files.</span></p>
+	<p style="text-decoration: none">The alarms web page is basically
+	the same, except that the “Severity” label has been replaced by
+	“Priority”. That filter choice affects only alarms and not
+	unmarked logging events. Since this is not a schema attribute, it is
+	not reflected in the actual table, but alarms will be sorted there
+	by priority first.</p>
+	<h3 class="western" style="text-decoration: none"><a name="billing"></a>
+	billing</h3>
+	<p><span style="text-decoration: none">T</span><span style="text-decoration: none">he
+	billing service no longer logs a warning on shutdown. </span><span style="text-decoration: none">This
+	change was performed on dCache 2.11. </span><span style="text-decoration: none">The
+	billing log format has been extended to allow InfoMessage log
+	entries to include the session identifier. This is particularly
+	useful when understanding which SRM session is responsible for
+	billing entries. The default format is not altered, so sites must
+	adjust their configuration to include session </span><u>information.</u></p>
+	<h3 class="western" style="text-decoration: none"><a name="gplazma"></a>
+	gplazma</h3>
+	<p style="text-decoration: none">Update gPlazma Login result printer
+	to use a human-friendly label rather than a dot-separated-number for
+	the SHA–512-with-RSA algorithm. 
+	</p>
+	<p><span style="text-decoration: none">The kpwd plugin, which
+	supports the proprietary kpwd-format files, has been updated to
+	support multiple gids. Users with multiple gids have a
+	comma-separated list of gids instead of the single gid value, with
+	the primary gid the first gid in the list. A comma-separated list of
+	gids is valid for both </span><code><span style="text-decoration: none">login</span></code><span style="text-decoration: none">
+	and </span><code><span style="text-decoration: none">password</span></code><span style="text-decoration: none">
+	lines.</span></p>
+	<h4 class="western" style="text-decoration: none"><a name="info"></a>
+	info</h4>
+	<p style="text-decoration: none">The info-provider groups together
+	pools that GLUE can report together for storage accounting. Such
+	groups are called Normalized Access Storages (NASes). Previously,
+	info tried to group pools as much as possible, which leads to
+	confusion over the names. Now, a NAS represents all the pools
+	accessible by the same set of links.</p>
+	<h4 class="western"><a name="replica"></a><u>replica</u></h4>
+	<p><u>Replica manager now correctly shuts down the database
+	connection pool when dCache is shutting down the domain.</u></p>
+	<h4 class="western"><a name="transfermanagers"></a><u>transfermanagers</u></h4>
+	<p><u>TransferManager now generates IDs based on the current time
+	rather than by taking the next SRM request ID. This means the
+	transfermanagers service no longer needs access to the SRM database.</u></p>
+	<h4 class="western"><a name="scripts"></a><u>Scripts</u></h4>
+	<p><u>The startup time for the different </u><code><u>dcache billing</u></code><u>
+	commands has been reduced.</u></p>
 	<h3 class="western">Other changes</h3>
 	<h3 class="western"><a name="increaseprecisionoftiminggauges"></a>Increase
 	precision of timing gauges</h3>
@@ -1865,7 +2777,7 @@ Marc
 
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.name = alarms</span></font></font></font></code>
 <span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>alarms.db.user = srmdcache</span></font></font></font></code></pre><h3 class="western">
-	Chimera</h3>
+	chimera</h3>
 	<p><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">Changes
 	on Chimera can be found at <a href="#Chimera / NameSpace changes|outline">Chimera
 	/ NameSpace changes</a>.</font></font></font></p>
@@ -1874,7 +2786,7 @@ Marc
 	defaults for database names and owners</a> for database changes
 	related on Chimera.</font></font></font></p>
 	<h1 class="western">Upgrade Procedure</h1>
-	<h2 class="western">Steps</h2>
+	<h2 class="western"><a name="Steps|outline"></a>Steps</h2>
 	<ol>
 		<li/>
 <p>If you use SRM, update to the latest SRM client version
@@ -1883,7 +2795,7 @@ Marc
 <p>Upgrade to the latest patch level release of the dCache
 		release being in use.</p>
 		<li/>
-<p>Prior to upgrading,  run <code>dcache check-config</code>
+<p>Prior to upgrading, run <code>dcache check-config</code>
 		and fix any warnings. Information about properties marked
 		deprecated, obsolete or forbidden in version 2.10 or earlier has
 		been dropped in 2.13. Failing to do this before upgrading will mean
@@ -1893,7 +2805,7 @@ Marc
 <p>If the node relies on any databases (you may check the
 		output of <code>dcache database ls</code> to recognize the services
 		that do), then tag the current schema version by running <code>dcache
-		database tag dcache-2.</code><code>10</code>.</p>
+		database tag dcache-2.10</code>.</p>
 		<li/>
 <p>If you have installed any third party plugins that offer
 		new services (that you have instantiated in the layout file), then
@@ -1921,7 +2833,7 @@ Marc
 			<ul>
 				<li/>
 <p>Package <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm">dcache-xrootd-n2n-plugin-6.0.7-0.noarch.rpm
-				</a> is actually working with dCache 2.13.</p>
+				</a>is actually working with dCache 2.13.</p>
 			</ul>
 			<li/>
 <p>XRootD Monitoring plugins can be found in the <a href="http://linuxsoft.cern.ch/wlcg/sl6/x86_64/">WLCG
@@ -1982,10 +2894,11 @@ Marc
 <p style="margin-bottom: 0in">Replace the <code><font color="#333333"><font size="2" style="font-size: 10pt">srmspacemanager</font></font></code>
 				service for <code><font color="#333333"><font size="2" style="font-size: 10pt">spacemanager</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">.</font></font></font></code></p>
 				<li/>
-<p style="margin-bottom: 0in"><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font size="2" style="font-size: 10pt"><code>dcache.enable.space-reservation</font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-				</font></font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>is
-				set to </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>true</font></font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>
-				by default. Check if this needs to be disabled for specific
+<p style="margin-bottom: 0in"><span style="display: inline-block; border: none; padding: 0in"><font color="#333333"><font size="2" style="font-size: 10pt"><code>dcache.enable.space-reservation</font></font></code><font color="#656974"><code>
+				</font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>is
+				set to </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>true</font></font></code><font color="#333333"><code>
+				</font></code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt"><code>by
+				default. Check if this needs to be disabled for specific
 				services.</span></font></font></font></code></p>
 			</ul>
 		</ul>
@@ -1999,9 +2912,10 @@ Marc
 		<ul>
 			<li/>
 <p>Sites using <a href="http://www.fnal.gov/docs/products/enstore/">Enstore</a>
-			will have to set c<code><font color="#333333"><font size="2" style="font-size: 10pt">leaner.enable.hsm=false</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
-			in the </font></font></font></code><code><font color="#333333"><font size="2" style="font-size: 10pt">cleaner</font></font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">
-			service.</font></font></font></code></p>
+			will have to set c<code><font color="#333333"><font size="2" style="font-size: 10pt">leaner.enable.hsm=false</font></font></code><code><font color="#333333">
+			</font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">in
+			the </font></font></font></code><code><font color="#333333"><font size="2" style="font-size: 10pt">cleaner</font></font></code><code><font color="#333333">
+			</font></code><code><font color="#333333"><font face="Helvetica Neue, Helvetica, Arial, sans-serif"><font size="2" style="font-size: 10pt">service.</font></font></font></code></p>
 		</ul>
 	</ul>
 	<ol start="13">
@@ -2039,7 +2953,7 @@ Marc
 	<p>.</p>
 	<p>.<script src="dCache%202.13%20Release%20Notes_files/jquery.js"></script></p>
 	<h2 class="western"><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;Question
-	</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>N&gt;</span></font></font></font></code></h2>
+	N&gt;</span></font></font></font></code></h2>
 </div>
 <h2 class="western"><script src="dCache%202.13%20Release%20Notes_files/bootstrap.js"></script><br/>
 <br/>
