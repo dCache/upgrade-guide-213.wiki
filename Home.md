@@ -4,9 +4,13 @@
 	<title>dCache 2.13 Release Notes</title>
 	<meta name="generator" content="LibreOffice 5.0.2.2 (Linux)"/>
 	<meta name="created" content="00:00:00"/>
-	<meta name="changed" content="2015-11-09T16:23:24.669688087"/>
+	<meta name="changed" content="2015-11-10T16:51:16.746494510"/>
 	<meta name="" content=""/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<meta name="created" content="00:00:00">
+	<meta name="changed" content="2015-11-09T16:23:24.669688087">
+	<meta name="" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="created" content="00:00:00">
 	<meta name="changed" content="2015-11-06T16:34:12.834589501">
 	<meta name="" content="">
@@ -37,11 +41,15 @@
 		pre { margin-top: 0.1in; margin-bottom: 0.08in; color: #333333; font-family: monospace, monospace }
 		dd { color: #333333 }
 		h5 { color: #333333 }
-		h5.western { font-size: 11pt }
+		h5.western { font-size: 13pt }
 		h5.cjk { font-family: "Droid Sans Fallback" }
-		h5.ctl { font-family: "FreeSans"; font-weight: demi-bold }
+		h5.ctl { font-family: "FreeSans"; font-weight: normal }
 		dt { color: #333333 }
 		th p { margin-bottom: 0.1in; color: #333333; font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 142% }
+		h6 { color: #333333 }
+		h6.western { font-size: 12pt; font-style: italic; font-weight: normal }
+		h6.cjk { font-family: "Droid Sans Fallback" }
+		h6.ctl { font-family: "FreeSans"; font-weight: demi-bold }
 		a:link { color: #428bca; text-decoration: none }
 		code { font-family: monospace, monospace }
 		a:visited { color: #b3333a; text-decoration: none }
@@ -267,12 +275,14 @@ Marc
 		are now marked forbidden.</span></font></font></font></p>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-		poolmanager.conf file should be regenerated using the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>save</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-		command before upgrading.</span></font></font></font></p>
+		poolmanager.conf file should be regenerated using the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>save</font></font></font></code><font color="#656974">
+		</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
+		before upgrading.</span></font></font></font></p>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Instatiation
-		of WAR files in the httpd service has changed. Custom </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd.conf</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-		configurations will have to be updated.</span></font></font></font></p>
+		of WAR files in the httpd service has changed. Custom </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd.conf</font></font></font></code><font color="#656974">
+		</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">configurations
+		will have to be updated.</span></font></font></font></p>
 		<li/>
 <p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Local
 		customizations to the WebDAV directory listing template will likely
@@ -611,10 +621,11 @@ Marc
 	WebDAV and NFS doors now use BASE–64 encoding for the session
 	counter. For such doors, sessions have the form
 	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>door:&lt;cell&gt;@&lt;domain&gt;:&lt;counter&gt;</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
-	The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>&lt;counter&gt;</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	part used to be base–10 encoded (i.e., a normal integer number).
-	This part is now a base–64 number. The result is shorter log lines
-	and billing entries.</span></font></font></span></font></p>
+	The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>&lt;counter&gt;</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">part
+	used to be base–10 encoded (i.e., a normal integer number). This
+	part is now a base–64 number. The result is shorter log lines and
+	billing entries.</span></font></font></span></font></p>
 	<h4 class="western" style="text-decoration: none"><a name="improvedshutdown"></a>
 	Improved shutdown</h4>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
@@ -797,15 +808,22 @@ Marc
 	<h4 class="western"><a name="improvedbashcompletionscript"></a>Improved
 	bash completion script</h4>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	script implementing bash completion for the </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	command has been extended and now supports all sub-commands.</span></font></font></span></font></p>
+	script implementing bash completion for the </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
+	has been extended and now supports all sub-commands.</span></font></font></span></font></p>
 	<h4 class="western"><a name="updatedthirdpartylibraries"></a>Updated
 	third party libraries</h4>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">A
 	large number of third party libraries have been updated. The
 	improvements in those libraries are too many to list here, although
 	it many cases not immediately apparent when using dCache.</span></font></font></font></p>
-	<h3 class="western">Admin service</h3>
+	<h4 class="western">Increase precision of timing gauges</h4>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	precision of timing gauges used by services like <code><font face="Roboto, Helvetica, sans-serif">srm</font></code>
+	and <code><font face="Roboto, Helvetica, sans-serif">pnfsmanager</font></code>
+	has been improved.</span></font></font></font></p>
+	<h3 class="western">Admin changes</h3>
 	<h4 class="western"><a name="adminshellgotmajorfacelift"></a>Admin
 	shell got major face lift</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
@@ -1723,7 +1741,8 @@ Marc
 	separately.</span></font></font></font></p>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Route
 	maintenance logic has been updated. The most immediately observable
-	changes are the new output format of the </font></font></font><span style="font-variant: normal"><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>route</font></span></font></span></code><font color="#656974">
+	changes are the new output format of </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">the
+	</font></font></font><span style="font-variant: normal"><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>route</font></span></font></span></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
 	in the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>System</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">cell,
@@ -1740,19 +1759,20 @@ Marc
 	is now blocking and m</font></font></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">easures
 	the round trip time.</span></font></font></span></font></p>
 	<h4 class="western">Webadmin HTML contains dCache version</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
-	webadmin now includes a meta tag reporting the dCache version.</span></font></font></font></code></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
+	webadmin now includes a meta tag reporting the dCache version.</span></font></font></span></font></code></p>
 	<h4 class="western"><a name="webadminfeaturesimprovednavigationbar"></a>
 	Webadmin features improved navigation bar</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
-	navigation bar now disables the links to disabled pages.</span></font></font></font></span></code></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
+	navigation bar now disables the links to disabled pages.</span></font></font></span></font></span></code></p>
 	<h4 class="western"><a name="webadminnolongerexportstheinfoservice"></a>
 	Webadmin no longer exports the info service</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
 	info service can no longer be access through webadmin. The info
-	service is still exposed through the </font></font></font></span></code><span style="font-variant: normal"><font color="#333333"><font size="2" style="font-size: 10pt"><code>/info</font></font></span></code><span style="font-variant: normal"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	path of the httpd service and this is the preferred interface for
-	scripts and other services to query the info service.</span></font></font></font></span></code></p>
+	service is still exposed through the </font></font></span></font></span></code><span style="font-variant: normal"><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>/info</font></span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><code>
+	</span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>path
+	of the httpd service and this is the preferred interface for scripts
+	and other services to query the info service.</span></font></font></span></font></span></code></p>
 	<h4 class="western"><a name="updatedhttpdserviceconfiguration"></a>Updated
 	httpd service configuration</h4>
 	<p><span style="text-decoration: none">T</span><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>he
@@ -1766,8 +1786,8 @@ Marc
 	</span><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>file
 	likely have to adjust the configuration on update.</span></font></font></span></font></span></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The</span></font></font></span></font></span></code><span style="text-decoration: none">
-	</span><code><span style="text-decoration: none">httpd.container.webapps.tmp-dir</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	proper</font></font></span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>t</font></font></span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>y
+	</span><code><span style="text-decoration: none">httpd.container.webapps.tmp-dir</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><code>
+	</span></font></span></code><span style="font-variant: normal"><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>property
 	is obsolete as WAR files are no longer unpacked.</span></font></font></span></font></span></code></p>
 	<h3 class="western">SpaceManager changes</h3>
 	<h4 class="western"><a name="robustflushnotificationforspacemanager"></a>
@@ -1854,20 +1874,21 @@ Marc
 	link group authorization file now supports authorization by GID.
 	This allows space manager to be use with anonymous protocols like
 	plain DCAP, plain xrootd and plain NFS.</span></font></font></font></p>
-	<h3 class="western">transfermanager changes</h3>
+	<h3 class="western">Transfermanager changes</h3>
 	<h4 class="western"><a name="transfermanagersserviceremovesruntimedatabaseconfiguration"></a>
-	Transfer managers service removes runtime database configuration</h4>
+	Transfer Manager service removes runtime database configuration</h4>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	admin commands </span></font></font></span></font><code><span style="text-decoration: none">set
 	dbUrl</span></code><span style="text-decoration: none">, </span><code><span style="text-decoration: none">set
 	dbUser</span></code><span style="text-decoration: none"> </span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></span></font><span style="text-decoration: none">
-	</span><code><span style="text-decoration: none">set dbpass</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	have been dropped.</span></font></font></span></font></p>
+	</span><code><span style="text-decoration: none">set dbpass</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">have
+	been dropped.</span></font></font></span></font></p>
 	<h4 class="western">Transfer Manager changes</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Transfer
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Transfer
 	Manager now generates IDs based on the current time rather than by
 	taking the next SRM request ID. This means the transfermanagers
-	service no longer needs access to the SRM database.</span></font></font></span></font></p>
+	service no longer needs access to the SRM database.</span></font></font></font></p>
 	<h3 class="western">InfoProvider changes</h3>
 	<h4 class="western"><a name="infoprovidersupportsconfigurableservicenames"></a>
 	Info provider supports configurable service names</h4>
@@ -1953,10 +1974,10 @@ Marc
 	times does not achieve.</span></font></font></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">From
 	dCache v2.11, the migration module commands now support the
-	</span></font></font></span></font><code><span style="text-decoration: none">-replicas</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	option. This allows the admin to specify the desired number of
-	replicas. The pool will then create that number of replicas
-	sequentially.</span></font></font></span></font></p>
+	</span></font></font></span></font><code><span style="text-decoration: none">-replicas</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">option.
+	This allows the admin to specify the desired number of replicas. The
+	pool will then create that number of replicas sequentially.</span></font></font></span></font></p>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Previously,
 	the HSM interface processed all HSM requests sequentially: one at a
 	time, using a single core. This is particularly bad for staging
@@ -2073,13 +2094,16 @@ Marc
 	Pool manager drops obsolete configuration command</h4>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	obsolete </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>psu
-	set linkGroup attribute</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	command has been removed. The command had no effect. Sites are
-	encouraged to check the pressence of this command in their
-	poolmanager.conf file before updating. If pressent, the command can
-	be removed by running </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>save</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	in the poolmanager service.</span></font></font></span></font></p>
-	<h3 class="western">Chimera / NameSpace service</h3>
+	set linkGroup attribute</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
+	has been removed. The command had no effect. Sites are encouraged to
+	check the pressence of this command in their poolmanager.conf file
+	before updating. If pressent, the command can be removed by running
+	</font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>save</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">in
+	the poolmanager service.</span></font></font></span></font></p>
+	<h3 class="western"><a name="Chimera / NameSpace changes|outline"></a>
+	Chimera / NameSpace changes</h3>
 	<h4 class="western" style="text-decoration: none">pnfsmanager
 	improvements</h4>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
@@ -2133,431 +2157,7 @@ Marc
 	pools when a pool is accessed. With this release, the atime is
 	maintained by doors. Besides being a more correct implementation of
 	atime, the new implementation is faster.</span></font></font></font></p>
-	<h3 class="western">SRM service</h3>
-	<h4 class="western"><a name="timinggaugessupportasynchronousprocessing"></a>
-	Timing gauges support asynchronous processing</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>srm</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">provides
-	gauges for measuring the executing time of various request. Some of
-	these requests are asynchronous and as a result appeared to be much
-	faster than they really are. The gauges have now been extended to
-	support asynchronous processing and the measured time now reflects
-	the true processing time of such request.</span></font></font></font></p>
-	<h4 class="western"><a name="scopeddoorselectioninsrm"></a>Scoped
-	door selection in SRM</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">From
-	dCache release 2.12, the SRM tries to take where the client
-	connected from into account when it selects a door.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	selection logic has been modified such that it will select a network
-	interface with the smallest possible scope as big as the scope of
-	the interface the client connected over. E.g. if the client
-	connected on a network interface with global scope, the SRM will
-	select a door with global scope. If the client connected over a site
-	local interface, the SRM will prefer a door with a site-local
-	interface, but will fall back to selecting an interface with global
-	scope if necessary.</span></font></font></font></p>
-	<h4 class="western">SRM enables history logging by default</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	SRM supports writing a detailed log of all request state changes to
-	the SRM database. This information is very valuable when one wants
-	to reconstruct the events related to a transfer, for instance, when
-	debugging why a particular transfer failed.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
-	previous releases this feature was disabled by default due to fear
-	that it would overload the SRM database. Recent releases have
-	however improved database performance in SRM to the point that we
-	now change to enabling history logging by default.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">At
-	the same time we changed the default for when data is persistet to
-	the database. This means that although all state transitions are by
-	default recorded in the database, the database is not necessarily
-	updated upon every state transition. This further reduces the
-	database overhead of history logging.</span></font></font></font></p>
-	<h4 class="western"><a name="sitespecificsrmpingattributes"></a>Site
-	specific srmPing attributes</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	SRM protocol allows the srmPing reply to contain site specific
-	key-value pairs. With this release, custom key-value pairs may be
-	added in the dCache configuration using the </span></font></font></span></font><code><span style="text-decoration: none">srm.ping-extra-info</span></code><span style="text-decoration: none">
-	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">properties</span></font></font></span></font><span style="text-decoration: none">.</span></p>
-	<h4 class="western">srmGetSpaceTokens results are cached by SRM
-	service</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Clients
-	such as FTS query the available space tokens prior to every upload.
-	This used to cause a query message to be sent to the </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
-	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service
-	every time, with </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
-	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">querying
-	its database. Since the list rarely changes, this release introduces
-	a short-lived cache for this information.</span></font></font></span></font></p>
-	<h4 class="western"><span style="text-decoration: none">srm </span><span style="text-decoration: none">DB
-	improvements</span></h4>
-	<p><span style="text-decoration: none">T</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">he
-	srm service now includes a self-throttling behaviour when clients
-	make more requests that the database can cope with. Previous</font></font></span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">ly</font></font></span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	</font></font></span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
-	dCache 2.11</font></font></span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
-	when overloaded, all database updates were dropped and a message
-	like</span></font></font></span></font><span style="text-decoration: none">
-	</span><code><span style="text-decoration: none">Persistence of
-	request &lt;request&gt; skipped, queue is too long</span></code><span style="text-decoration: none">
-	is logged. </span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	result is that the database could hold incomplete or inaccurate
-	information about SRM activity.</span></font></font></span></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Such
-	inaccuracy was acceptable as the database was used for debugging
-	information. However, with the adoption of a separate upload
-	directory and some support for recovering user activity after a
-	restart, this is no longer true. Moreover, such debugging
-	information is likely very useful when understanding any unexpected
-	behaviour during an overload situation, so needs to have some
-	accuracy in particular under such conditions.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">SRM
-	database updates naturally fall into two types: major and minor.
-	Major updates record new requests and transitions to a final state
-	(SUCCESS, FAILURE, CANCELLED); minor updates record changes to some
-	non-final state. In an overload situation, minor updates may be
-	dropped but major updates will always be processed. If necessary,
-	processing the SRM request will be delayed so that major updates are
-	stored. This has a secondary effect of creating a back-pressure on
-	clients, slowing them down and allowing the srm service to recover.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	admin command </span></font></font></span></font><code><span style="text-decoration: none">ls</span></code><span style="text-decoration: none">
-	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></span></font><span style="text-decoration: none">
-	</span><code><span style="text-decoration: none">ls completed</span></code><span style="text-decoration: none">
-	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">have
-	been refactored. There is now a single command </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>ls</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	that accepts the option </span></font></font></span></font><code><span style="text-decoration: none">-completed=&lt;n&gt;</span></code><span style="text-decoration: none">
-	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
-	limit the number of completed operations.</span></font></font></span></font></p>
-	<h5 class="western"><a name="closingsrmconnections"></a>Closing SRM
-	connections</h5>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
-	the adoption of Jetty v9, the GSI implementation has been rewritten
-	to use Java’s built-in SSL support in a more direct fashion. The
-	most immediate effect of this is that, by default, the shutdown
-	sequence of SSL and GSI connections has changed. Before, the server
-	would simply close its end of the network connection; now, the
-	server issues a CLOSE alert that notifies the client of the
-	impending close before closing its end of the connection.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sending
-	a CLOSE alert is part of the SSL v3 and subsequent TLS protocol
-	specifications. Previous versions of dCache were in error by not
-	sending such alerts.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Although
-	most SSL/TLS clients expect the CLOSE alert, the dCache SRM clients
-	(prior to v2.10.7) considers any alert as an indicator that the
-	operation has failed. Depending on the client configuration, it
-	might or might not retry the operation several times if this
-	happens. In either case, the return code and output will reflect a
-	failed operation, whereas the operation may have succeeded.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This
-	has been fixed with SRM-client release v2.10.7: this version accepts
-	the CLOSE alert but does not require it. It is compatible with
-	dCache v2.11 and earlier versions.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">To
-	allow a smooth transition, dCache includes the
-	</span></font></font></span></font><code><span style="text-decoration: none">srm.enable.legacy-close</span></code><span style="text-decoration: none">
-	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">configuration
-	property. When set to </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>true</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	(the default) the srm service will close connections without first
-	issuing the CLOSE alert, in keeping with previous dCache behaviour.</span></font></font></span></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Future
-	versions of dCache will change the default and eventually remove
-	this option. Therefore sites are invited to upgrade their clients.</span></font></font></font></p>
-	<h3 class="western">WebDAV changes</h3>
-	<h4 class="western"><a name="supportformultiplehttpdinstances"></a>Support
-	for multiple httpd instances</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
-	the improved pcells decoupling from dCache, it is now possible to
-	have several </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">services
-	in the same dCache instance. One needs to give each a unique name,
-	but that's the only configuration tweak needed.</span></font></font></font></p>
-	<h4 class="western"><a name="httpdusesjglobusforcertificatehandling"></a>
-	httpd uses JGlobus for certificate handling</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
-	hosting the webadmin service, </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">supports
-	HTTP over TLS. dCache now uses JGlobus for TLS, or more
-	specifically, for the certificate handling required for TLS. The
-	immediate consequence is that one no longer has to import host and
-	CA certificates into a Java Keystore file. The </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service
-	can now read those directly from your </font></font></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>/etc/grid-security</font></span></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">directory.</span></font></font></font></p>
-	<h4 class="western">WebDAV doors always use JGlobus for https</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	WebDAV door previously had the choice of two different https
-	implementations: The plain </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	setting would use Java’s TLS implementation, while the
-	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https-jglobus</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	setting would use the TLS implementation for JGlobus.</span></font></font></span></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
-	recent years, the two choices actually both used the TLS
-	implementation bundled with Java. The difference between the two was
-	merely how they dealt with certificate handling and internal
-	abstractions. In dCache 2.11, the two code bases were further
-	consolidated to the point that in this release we adopt JGlobus
-	certificate handling for the plain </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	setting. The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https-jglobus</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	setting is deprecated.</span></font></font></span></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">One
-	consequence is that the WebDAV door now uses the certificates in
-	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>/etc/grid-security/</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	rather than those imported using the </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>dcache
-	import</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	commands.</span></font></font></span></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">One
-	of the benefits of the JGlobus certificate handling is that it
-	supports VOMS attributes.</span></font></font></font></p>
-	<h4 class="western"><a name="webdavdoorsupportsparameteriseddirectorytemplates"></a>
-	WebDAV door supports parameterised directory templates</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	HTML generated by the WebDAV door is cusomizable using a templating
-	language. Starting with this release, configuration properties
-	prefixed with </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>webdav.templates.config</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	are exposed to the template language. Several such properties have
-	been predefined. Consult the information in the </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>webdav.properties</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	file for details.</span></font></font></span></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sites
-	that have already customized the template will likely have to update
-	the template.</span></font></font></font></p>
-	<h4 class="western"><a name="webdavblocksaccesstofilesbeinguploaded"></a>
-	WebDAV blocks access to files being uploaded</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
-	generating a directory listing, the WebDAV door now greys out files
-	that are still being uploaded, preventing the user from clicking a
-	download link that would fail anyway.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sites
-	that have customized the HTML template will likely have to update
-	the template.</span></font></font></font></p>
-	<h4 class="western">Support for custom HTTP response headers</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Support
-	has been added to the webdav door and the pool so that custom HTTP
-	response headers may be configured. To demonstrate this, the Server
-	response header now has the value <code><font face="Roboto, Helvetica, sans-serif">dCache/&lt;version&gt;</font></code>
-	where <code><font face="Roboto, Helvetica, sans-serif">&lt;version&gt;</font></code>
-	is the installed dCache version.</span></font></font></font></p>
-	<h4 class="western"><a name="robustdeletenotificationforspacemanagerreplicaandpinmanager"></a>
-	Robust delete notification for spacemanager, replica, and pinmanager</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>replica</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
-	and </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pinmanager</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">services
-	rely on receiving notifications for when files are deleted.
-	Previously, these were sent by both </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanger</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
-	but both used unreliable notifications. This in particular affected
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">:
-	If the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">was
-	shut down while </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">or
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">were
-	running, the services could quickly get out of sync, resulting in
-	leaked files in </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This
-	notification has now been replaced by a robust notification from
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
-	The deleted file is not removed from the trash table until the
-	receiving services have been notified and have confirmed the
-	notification. Whether the notification is send is controlled by the
-	new </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner.enable.space-reservation</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner.enable.replica</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">settings.
-	These settings must be in sync with whether space management or
-	replica management is used in this dCache instance.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">It
-	is assumed that every dCache instance has a </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pinmanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
-	If you don't have one, the easiest solution is to add this service
-	upon upgrade.</span></font></font></font></p>
-	<h3 class="western">XRootD Service</h3>
-	<h4 class="western"><a name="thirdpartyxrootdpluginshavetobeportedtonetty4"></a>
-	Third party xrootd plugins have to be ported to Netty 4</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Any
-	third party channel handler plugin has to be ported to Netty 4 and
-	xrootd4j 2 before it is compatible with dCache 2.12. Please contact
-	the third party vendor for further details.</span></font></font></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Information
-	to developers: If you develop channel handler plugins, it is of
-	utmost importance that your plugins do not perform blocking
-	operations on the Netty threads. Any blocking operation has to be
-	offloaded to a thread pool maintained by the plugin. Please contact
-	support@dcache.org for details.</span></font></font></font></p>
-	<h4 class="western">Asynchronous open for xrootd</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Pool
-	selection in dCache is unbounded in that it may trigger staging from
-	tape or internal replication of files. Yet many xrootd clients have
-	very short timeouts. To avoid that clients time out during staging,
-	dCache xrootd doors now use the asynchronous reply format of the
-	xrootd protocol. In this format, the server immediately responds to
-	an kXR_open request, telling the client that the actual response
-	will be provided asynchronously at some point in the future.</span></font></font></font></p>
-	<h3 class="western">NFS service</h3>
-	<h4 class="western">NFS door improvements</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	NFS door and mover now shows correct units, nanoseconds (ns), when
-	showing performance statistics for the different NFS operations.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	database query used to gather information for </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>df</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	command on an NFS mount has been improved. However, this remains an
-	expensive operation.</span></font></font></span></font></p>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">nfs4j
-	has been updated, which adds new improvements such as:</span></font></font></font></p>
-	<ul>
-		<li/>
-<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Support
-		for the</span></font></font></span></font><span style="text-decoration: none">
-		</span><code><span style="text-decoration: none">all_root</span></code><span style="text-decoration: none">
-		</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">export
-		option. This treats all requests from the specified client machines
-		as having come from the root user. Created files and directories
-		have the same ownership as the parent directory.</span></font></font></span></font></p>
-		<li/>
-<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">We
-		ensure that file attributes (e.g., file size) are always
-		up-to-date. Previously, zero file size was reported for a short
-		period after closing a file written through NFS.</span></font></font></font></p>
-		<li/>
-<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Some
-		performance boosts when checking filenames.</span></font></font></font></p>
-		<li/>
-<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Make
-		deletes through NFS v3 faster.</span></font></font></font></p>
-	</ul>
-	<h4 class="western"><a name="nfsdoorsusenfstoaccesspooldata"></a>NFS
-	doors use NFS to access pool data</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">An
-	NFS door can act as a data-proxy between the NFS client and the
-	pools. In previous releases, the NFS door internally used the DCAP
-	protocol between the door and pools. Starting with this release, NFS
-	doors use the NFS 4 protocol instead. The use of NFS provides more
-	robust proxy support in case of network failures.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">As
-	part of this change, the lifetime of NFS movers has changed.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Additionally,
-	NFS has seen many performance improvements in this release.</span></font></font></font></p>
-	<h4 class="western"><a name="newnfsexportoptions"></a>New NFS export
-	options</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
-	a </span></font></font></font><code>nopnfs</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">export
-	option to doors to force the use of proxy mode.</span></font></font></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anonuid</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anongid</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
-	map all accesses to a </font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">particular
-	UID and GID, e.g. </span></font></font></font><code>/data
-	hostA(rw,all_squash,anonuid=17,anongid=18)</code>.</p>
-	<h4 class="western">New admin commands for NFS service</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Previous
-	versions showed information about all transfers, pools and clients
-	as part of its info output. This tended to clutter the output and
-	also caused a lot of unnecessary information to be collected by the
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>info</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
-	this release, NFS doors no longer show this information in the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>info</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">output.
-	Instead that information can be queried using several new admin
-	commands:</span></font></font></font></p>
-	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show clients [</font></font></font></code><font color="#656974"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;host&gt;</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>]  # show active NFSv4 clients</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show pools [</font></font></font></code><font color="#656974"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;pool&gt;</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>]  # show pools to pNFS device mapping</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show proxyio # show proxy-io transfers</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show transfers # show active transfers</span></font></font></font></code></pre><h4 class="western">
-	New thread pool settings for NFS service</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	NFS service provides the following new settings for controlling the
-	message thread pool size:</span></font></font></font></p>
-	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>nfs.cell.limits.message.threads.max=8</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>nfs.cell.limits.message.queue.max=1000</span></font></font></font></code></pre><h3 class="western">
-	Further Door Changes</h3>
-	<h4 class="western">More uniform access logs</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Most
-	doors in dCache support generating a so called access log that
-	records any interaction with clients talking to the doors. The logs
-	share many similarities, but used slightly different formatting and
-	attribute nasafmes for the same concepts. This has now been cleaned
-	up. If you developed parsers for the access logs, you most likley
-	have to update these.</span></font></font></font></p>
-	<h4 class="western">Log FTS-specific information</h4>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">FTS,
-	since v3.2.34, will send the Job-ID, File-ID and retry-count to
-	dCache. Here is an example of this information:
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">How
-	FTS provides this information varies depending on the protocol. For
-	SRM and WebDAV, a special HTTP header is used; for FTP the
-	information is part of the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>CLIENTINFO</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command.
-	In all cases, the information is available in the access log
-	(</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>&lt;domain&gt;.access</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file).</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	following shows FTS sending an SRM </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>prepareToPut</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command:</span></font></font></font></p>
-	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>level=INFO ts=2015-06-15T09:13:18.035+0200</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>event=org.dcache.srm.request [...] request.method=srmPrepareToPut</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>[..] request.token=-2147481808 status.code=SRM_SUCCESS</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>client-info=job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>user-agent=&quot;fts_url_copy/3.2.34 gfal2/2.10.0 srm-ifce/1.23.1</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>gSOAP/2.7&quot;</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	following shows the same information in an FTP session:</span></font></font></font></p>
-	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>level=INFO ts=2015-06-15T09:13:19.769+0200</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>event=org.dcache.ftp.response</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>session=door:GFTP-prometheus-AAUYiTEsOCg command=&quot;ENC{SITE</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>CLIENTINFO scheme=gsiftp;appname=\&quot;fts_url_copy\&quot;;appver=\&quot;3.2.34</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>(gfal2</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>2.10.0)\&quot;;job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0}&quot;</span></font></font></font></code>
-<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>reply=&quot;ENC{250 OK}&quot;</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
-	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	FTP session identifier (</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>door:GFTP-prometheus-AAUYiTEsOCg</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">in
-	above example) allows discovery of all commands and corresponding
-	responses for this attempt to upload a file.</span></font></font></font></p>
-	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
-	inclusion of this information allows correlation of dCache activity
-	against FTS activity, which may prove useful when diagnosing
-	problems.</span></font></font></font></code></p>
-	<h4 class="western">New threading model for HTTP and xrootd movers</h4>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	threading model of HTTP and xrootd movers has changed due to an
-	upgrade to the Netty 4 I/O framework. Socket I/O and disk I/O are
-	now served by the same threads. The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.disk-threads</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	property is deprecated and has been replaced by
-	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.threads</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
-	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.socket-threads</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	is marked as forbidden, while </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.memory-per-connection</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	and </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.memory</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	are marked as obsolete.</span></font></font></span></font></p>
-	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974"><span style="text-decoration: none">Xrootd
-	doors are build on the same Netty I/O frame works as the HTTP and
-	xrootd movers. The upgrade to Netty 4 has caused the
-	</span><code><font color="#333333"><span style="text-decoration: none">xrootd.max-total-memory-size</span></font></code><span style="text-decoration: none">
-	and </span><code><font color="#333333"><span style="text-decoration: none">xrootd.max-channel-memory-size</span></font></code><span style="text-decoration: none">
-	to be obsolete.</span></span></font></font></font></p>
-	<h4 class="western">On the fly checksum calculation for NFS and
-	xrootd</h4>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974"><span style="text-decoration: none">Both
-	NFS and xrootd uploads now support calculating checksums during
-	upload when enabled in the pool’s checksum policy. This avoids the
-	long pause at the end of the upload that is usually caused by
-	calculating the checksum after the transfer.</span></span></font></font></font></p>
-	<h3 class="western"><span style="text-decoration: none">alarms
-	service</span></h3>
+	<h3 class="western" style="text-decoration: none">Alarms changes</h3>
 	<h4 class="western"><a name="embeddablealarmsservice"></a>Embeddable
 	alarms service</h4>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Threading
@@ -2593,12 +2193,15 @@ Marc
 	on dCache 2.11.</span></font></font></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">A
 	domain may now host both the alarm service and other services. As a
-	consequence, the alarm-specific </span></font></font></span></font><code><span style="text-decoration: none">logback-server.xml</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	file (located in the </span></font></font></span></font><code><span style="text-decoration: none">/var/lib/dcache/alarms/</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	directory for RPM packages) has been removed. As log messages
-	generated by the alarm service are handled in the same fashion as
-	other services, the </span></font></font></span></font><code><span style="text-decoration: none">service.log</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	file has also been removed.</span></font></font></span></font></p>
+	consequence, the alarm-specific </span></font></font></span></font><code><span style="text-decoration: none">logback-server.xml</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file
+	(located in the </span></font></font></span></font><code><span style="text-decoration: none">/var/lib/dcache/alarms/</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">directory
+	for RPM packages) has been removed. As log messages generated by the
+	alarm service are handled in the same fashion as other services, the
+	</span></font></font></span></font><code><span style="text-decoration: none">service.log</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file
+	has also been removed.</span></font></font></span></font></p>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Alarm
 	definitions are now either predefined or custom. Predefined alarms
 	are automatically generated within dCache without requiring a match
@@ -2608,15 +2211,17 @@ Marc
 	comparable to the alarms defined in earlier dCache releases.</span></font></font></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">All
 	predefined alarms are sent at the ERROR level, so it is not
-	necessary to set </span></font></font></span></font><code><span style="text-decoration: none">dcache.log.level.remote</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	to below this level for the alarm service to receive all predefined
+	necessary to set </span></font></font></span></font><code><span style="text-decoration: none">dcache.log.level.remote</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
+	below this level for the alarm service to receive all predefined
 	alarms. It may still be necessary to adjust this property if custom
 	alarms match against messages logged at a lower threshold. While
 	this is supported, the same performance caveats exist as with
 	earlier releases.</span></font></font></span></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">It
-	is no longer necessary to mirror the </span></font></font></span></font><code><span style="text-decoration: none">alarms-custom-definitions.xml</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	file between the alarms and httpd services. However, when using XML
+	is no longer necessary to mirror the </span></font></font></span></font><code><span style="text-decoration: none">alarms-custom-definitions.xml</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file
+	between the alarms and httpd services. However, when using XML
 	storage, the requirement to provide some shared storage between the
 	nodes hosting alarm and httpd services continues.</span></font></font></span></font></p>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
@@ -2659,16 +2264,19 @@ Marc
 	</span><code><span style="text-decoration: none">moderate</span></code><span style="text-decoration: none">
 	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></span></font><span style="text-decoration: none">
 	</span><code><span style="text-decoration: none">low</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
-	By default, all alarms have </span></font></font></span></font><code><span style="text-decoration: none">critical</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	priority. This default priority may be altered in the admin
-	interface and individual alarms may be assigned a lower priority
-	through the priority map.</span></font></font></span></font></p>
+	By default, all alarms have </span></font></font></span></font><code><span style="text-decoration: none">critical</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">priority.
+	This default priority may be altered in the admin interface and
+	individual alarms may be assigned a lower priority through the
+	priority map.</span></font></font></span></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	priority map is stored in the </span></font></font></span></font><code><span style="text-decoration: none">alarms-priority.properties</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	file, which is located in the </span></font></font></span></font><code><span style="text-decoration: none">/var/lib/dcache/alarms</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	directory in RPM packages. The priority map may be adjusted either
-	by editing this file directly (and requesting dCache reloading it)
-	or via the admin interface.</span></font></font></span></font></p>
+	priority map is stored in the </span></font></font></span></font><code><span style="text-decoration: none">alarms-priority.properties</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file,
+	which is located in the </span></font></font></span></font><code><span style="text-decoration: none">/var/lib/dcache/alarms</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">directory
+	in RPM packages. The priority map may be adjusted either by editing
+	this file directly (and requesting dCache reloading it) or via the
+	admin interface.</span></font></font></span></font></p>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Note
 	that, while there is still a Severity column in the database, it is
 	no longer used.</span></font></font></font></p>
@@ -2688,8 +2296,9 @@ Marc
 	</span><code><span style="text-decoration: none">send</span></code><span style="text-decoration: none">
 	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">have
 	also been added to the admin interface; these behave as the
-	similarly named </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	shell commands.</span></font></font></span></font></p>
+	similarly named </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">shell
+	commands.</span></font></font></span></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	optional alarm cleaner daemon now runs as part of the alarms
 	service, not in the httpd service. The default values for its
@@ -2711,21 +2320,22 @@ Marc
 	affects only alarms and not unmarked logging events. Since this is
 	not a schema attribute, it is not reflected in the actual table, but
 	alarms will be sorted there by priority first.</span></font></font></font></p>
-	<h3 class="western" style="text-decoration: none">Billing service</h3>
-	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	<h3 class="western" style="text-decoration: none">Billing changes</h3>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	billing service no longer logs a warning on shutdown. This change
 	was performed on dCache 2.11. The billing log format has been
 	extended to allow InfoMessage log entries to include the session
 	identifier. This is particularly useful when understanding which SRM
 	session is responsible for billing entries. The default format is
 	not altered, so sites must adjust their configuration to include
-	session information.</span></font></font></span></font></p>
+	session information.</span></font></font></font></p>
 	<h5 class="western">Scripts</h5>
-	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	startup time for the different </span></font></font></font><code>dcache
-	billing</code><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	commands has been reduced.</span></font></font></font></p>
-	<h3 class="western" style="text-decoration: none">GPlazma service</h3>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	startup time for the different </span></font></font></span></font><code><span style="text-decoration: none">dcache
+	billing</span></code><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">commands
+	has been reduced.</span></font></font></span></font></p>
+	<h3 class="western" style="text-decoration: none">GPlazma changes</h3>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Update
 	gPlazma Login result printer to use a human-friendly label rather
 	than a dot-separated-number for the SHA–512-with-RSA algorithm. </span></font></font></font>
@@ -2739,35 +2349,460 @@ Marc
 	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></span></font><span style="text-decoration: none">
 	</span><code><span style="text-decoration: none">password</span></code><span style="text-decoration: none">
 	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">lines</span></font></font></span></font><span style="text-decoration: none">.</span></p>
-	<h3 class="western">Info service</h3>
+	<h3 class="western">Info changes</h3>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
 	info-provider groups together pools that GLUE can report together
 	for storage accounting. Such groups are called Normalized Access
 	Storages (NASes). Previously, info tried to group pools as much as
 	possible, which leads to confusion over the names. Now, a NAS
 	represents all the pools accessible by the same set of links.</span></font></font></font></p>
-	<h3 class="western">Replica manager service</h3>
+	<h3 class="western">Replica Manager changes</h3>
 	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Replica
 	manager now correctly shuts down the database connection pool when
 	dCache is shutting down the domain.</span></font></font></font></p>
-	<h3 class="western"><a name="increaseprecisionoftiminggauges"></a>Increase
-	precision of timing gauges</h3>
+	<h3 class="western">Door Changes</h3>
+	<h4 class="western">SRM service</h4>
+	<h5 class="western"><a name="timinggaugessupportasynchronousprocessing"></a>
+	Timing gauges support asynchronous processing</h5>
 	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
-	precision of timing gauges used by services like</font></font></font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
 	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>srm</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">provides
+	gauges for measuring the executing time of various request. Some of
+	these requests are asynchronous and as a result appeared to be much
+	faster than they really are. The gauges have now been extended to
+	support asynchronous processing and the measured time now reflects
+	the true processing time of such request.</span></font></font></font></p>
+	<h5 class="western"><a name="scopeddoorselectioninsrm"></a>Scoped
+	door selection in SRM</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">From
+	dCache release 2.12, the SRM tries to take where the client
+	connected from into account when it selects a door.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	selection logic has been modified such that it will select a network
+	interface with the smallest possible scope as big as the scope of
+	the interface the client connected over. E.g. if the client
+	connected on a network interface with global scope, the SRM will
+	select a door with global scope. If the client connected over a site
+	local interface, the SRM will prefer a door with a site-local
+	interface, but will fall back to selecting an interface with global
+	scope if necessary.</span></font></font></font></p>
+	<h5 class="western">SRM enables history logging by default</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	SRM supports writing a detailed log of all request state changes to
+	the SRM database. This information is very valuable when one wants
+	to reconstruct the events related to a transfer, for instance, when
+	debugging why a particular transfer failed.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
+	previous releases this feature was disabled by default due to fear
+	that it would overload the SRM database. Recent releases have
+	however improved database performance in SRM to the point that we
+	now change to enabling history logging by default.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">At
+	the same time we changed the default for when data is persistet to
+	the database. This means that although all state transitions are by
+	default recorded in the database, the database is not necessarily
+	updated upon every state transition. This further reduces the
+	database overhead of history logging.</span></font></font></font></p>
+	<h5 class="western"><a name="sitespecificsrmpingattributes"></a>Site
+	specific srmPing attributes</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	SRM protocol allows the srmPing reply to contain site specific
+	key-value pairs. With this release, custom key-value pairs may be
+	added in the dCache configuration using the </span></font></font></span></font><code><span style="text-decoration: none">srm.ping-extra-info</span></code><span style="text-decoration: none">
+	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">properties</span></font></font></span></font><span style="text-decoration: none">.</span></p>
+	<h5 class="western">srmGetSpaceTokens results are cached by SRM
+	service</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Clients
+	such as FTS query the available space tokens prior to every upload.
+	This used to cause a query message to be sent to the </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service
+	every time, with </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">querying
+	its database. Since the list rarely changes, this release introduces
+	a short-lived cache for this information.</span></font></font></span></font></p>
+	<h5 class="western">srm DB improvements</h5>
+	<p><span style="text-decoration: none">T</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">he
+	srm service now includes a self-throttling behaviour when clients
+	make more requests that the database can cope with. Previously to
+	dCache 2.11, when overloaded, all database updates were dropped and
+	a message like</span></font></font></span></font><span style="text-decoration: none">
+	</span><code><span style="text-decoration: none">Persistence of
+	request &lt;request&gt; skipped, queue is too long</span></code><span style="text-decoration: none">
+	is logged. </span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	result is that the database could hold incomplete or inaccurate
+	information about SRM activity.</span></font></font></span></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Such
+	inaccuracy was acceptable as the database was used for debugging
+	information. However, with the adoption of a separate upload
+	directory and some support for recovering user activity after a
+	restart, this is no longer true. Moreover, such debugging
+	information is likely very useful when understanding any unexpected
+	behaviour during an overload situation, so needs to have some
+	accuracy in particular under such conditions.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">SRM
+	database updates naturally fall into two types: major and minor.
+	Major updates record new requests and transitions to a final state
+	(SUCCESS, FAILURE, CANCELLED); minor updates record changes to some
+	non-final state. In an overload situation, minor updates may be
+	dropped but major updates will always be processed. If necessary,
+	processing the SRM request will be delayed so that major updates are
+	stored. This has a secondary effect of creating a back-pressure on
+	clients, slowing them down and allowing the srm service to recover.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	admin command </span></font></font></span></font><code><span style="text-decoration: none">ls</span></code><span style="text-decoration: none">
+	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></span></font><span style="text-decoration: none">
+	</span><code><span style="text-decoration: none">ls completed</span></code><span style="text-decoration: none">
+	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">have
+	been refactored. There is now a single command </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>ls</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">that
+	accepts the option </span></font></font></span></font><code><span style="text-decoration: none">-completed=&lt;n&gt;</span></code><span style="text-decoration: none">
+	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
+	limit the number of completed operations.</span></font></font></span></font></p>
+	<h6 class="western"><a name="closingsrmconnections"></a>Closing SRM
+	connections</h6>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
+	the adoption of Jetty v9, the GSI implementation has been rewritten
+	to use Java’s built-in SSL support in a more direct fashion. The
+	most immediate effect of this is that, by default, the shutdown
+	sequence of SSL and GSI connections has changed. Before, the server
+	would simply close its end of the network connection; now, the
+	server issues a CLOSE alert that notifies the client of the
+	impending close before closing its end of the connection.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sending
+	a CLOSE alert is part of the SSL v3 and subsequent TLS protocol
+	specifications. Previous versions of dCache were in error by not
+	sending such alerts.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Although
+	most SSL/TLS clients expect the CLOSE alert, the dCache SRM clients
+	(prior to v2.10.7) considers any alert as an indicator that the
+	operation has failed. Depending on the client configuration, it
+	might or might not retry the operation several times if this
+	happens. In either case, the return code and output will reflect a
+	failed operation, whereas the operation may have succeeded.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This
+	has been fixed with SRM-client release v2.10.7: this version accepts
+	the CLOSE alert but does not require it. It is compatible with
+	dCache v2.11 and earlier versions.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">To
+	allow a smooth transition, dCache includes the
+	</span></font></font></span></font><code><span style="text-decoration: none">srm.enable.legacy-close</span></code><span style="text-decoration: none">
+	</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">configuration
+	property. When set to </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>true</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">(the
+	default) the srm service will close connections without first
+	issuing the CLOSE alert, in keeping with previous dCache behaviour.</span></font></font></span></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Future
+	versions of dCache will change the default and eventually remove
+	this option. Therefore sites are invited to upgrade their clients.</span></font></font></font></p>
+	<h4 class="western">WebDAV service</h4>
+	<h5 class="western"><a name="supportformultiplehttpdinstances"></a>Support
+	for multiple httpd instances</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
+	the improved pcells decoupling from dCache, it is now possible to
+	have several </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">services
+	in the same dCache instance. One needs to give each a unique name,
+	but that's the only configuration tweak needed.</span></font></font></font></p>
+	<h5 class="western"><a name="httpdusesjglobusforcertificatehandling"></a>
+	httpd uses JGlobus for certificate handling</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
+	hosting the webadmin service, </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">supports
+	HTTP over TLS. dCache now uses JGlobus for TLS, or more
+	specifically, for the certificate handling required for TLS. The
+	immediate consequence is that one no longer has to import host and
+	CA certificates into a Java Keystore file. The </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>httpd</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service
+	can now read those directly from your </font></font></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>/etc/grid-security</font></span></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">directory.</span></font></font></font></p>
+	<h5 class="western">WebDAV doors always use JGlobus for https</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	WebDAV door previously had the choice of two different https
+	implementations: The plain </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">setting
+	would use Java’s TLS implementation, while the </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https-jglobus</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">setting
+	would use the TLS implementation for JGlobus.</span></font></font></span></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">In
+	recent years, the two choices actually both used the TLS
+	implementation bundled with Java. The difference between the two was
+	merely how they dealt with certificate handling and internal
+	abstractions. In dCache 2.11, the two code bases were further
+	consolidated to the point that in this release we adopt JGlobus
+	certificate handling for the plain </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">setting.
+	The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>https-jglobus</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">setting
+	is deprecated.</span></font></font></span></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">One
+	consequence is that the WebDAV door now uses the certificates in
+	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>/etc/grid-security/</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">rather
+	than those imported using the </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>dcache
+	import</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">commands.</span></font></font></span></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">One
+	of the benefits of the JGlobus certificate handling is that it
+	supports VOMS attributes.</span></font></font></font></p>
+	<h5 class="western"><a name="webdavdoorsupportsparameteriseddirectorytemplates"></a>
+	WebDAV door supports parameterised directory templates</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	HTML generated by the WebDAV door is cusomizable using a templating
+	language. Starting with this release, configuration properties
+	prefixed with </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>webdav.templates.config</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">are
+	exposed to the template language. Several such properties have been
+	predefined. Consult the information in the </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>webdav.properties</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file
+	for details.</span></font></font></span></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sites
+	that have already customized the template will likely have to update
+	the template.</span></font></font></font></p>
+	<h5 class="western"><a name="webdavblocksaccesstofilesbeinguploaded"></a>
+	WebDAV blocks access to files being uploaded</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">When
+	generating a directory listing, the WebDAV door now greys out files
+	that are still being uploaded, preventing the user from clicking a
+	download link that would fail anyway.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Sites
+	that have customized the HTML template will likely have to update
+	the template.</span></font></font></font></p>
+	<h5 class="western">Support for custom HTTP response headers</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Support
+	has been added to the webdav door and the pool so that custom HTTP
+	response headers may be configured. To demonstrate this, the Server
+	response header now has the value </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dCache/&lt;version&gt;</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	where </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>&lt;version&gt;</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	is the installed dCache version.</span></font></font></span></font></p>
+	<h5 class="western"><a name="robustdeletenotificationforspacemanagerreplicaandpinmanager"></a>
+	Robust delete notification for spacemanager, replica, and pinmanager</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>replica</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
+	and </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pinmanager</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">services
+	rely on receiving notifications for when files are deleted.
+	Previously, these were sent by both </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanger</font></font></font></code><font color="#656974">
 	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
-	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></font></code><font color="#656974">
-	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">has
-	been improved.</span></font></font></font></p>
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">,
+	but both used unreliable notifications. This in particular affected
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">:
+	If the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">was
+	shut down while </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">or
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">were
+	running, the services could quickly get out of sync, resulting in
+	leaked files in </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">This
+	notification has now been replaced by a robust notification from
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
+	The deleted file is not removed from the trash table until the
+	receiving services have been notified and have confirmed the
+	notification. Whether the notification is send is controlled by the
+	new </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner.enable.space-reservation</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>cleaner.enable.replica</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">settings.
+	These settings must be in sync with whether space management or
+	replica management is used in this dCache instance.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">It
+	is assumed that every dCache instance has a </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>pinmanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
+	If you don't have one, the easiest solution is to add this service
+	upon upgrade.</span></font></font></font></p>
+	<h4 class="western">XRootD service</h4>
+	<h5 class="western"><a name="thirdpartyxrootdpluginshavetobeportedtonetty4"></a>
+	Third party xrootd plugins have to be ported to Netty 4</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Any
+	third party channel handler plugin has to be ported to Netty 4 and
+	xrootd4j 2 before it is compatible with dCache 2.12. Please contact
+	the third party vendor for further details.</span></font></font></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Information
+	to developers: If you develop channel handler plugins, it is of
+	utmost importance that your plugins do not perform blocking
+	operations on the Netty threads. Any blocking operation has to be
+	offloaded to a thread pool maintained by the plugin. Please contact
+	support@dcache.org for details.</span></font></font></font></p>
+	<h5 class="western">Asynchronous open for xrootd</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in; text-decoration: none">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Pool
+	selection in dCache is unbounded in that it may trigger staging from
+	tape or internal replication of files. Yet many xrootd clients have
+	very short timeouts. To avoid that clients time out during staging,
+	dCache xrootd doors now use the asynchronous reply format of the
+	xrootd protocol. In this format, the server immediately responds to
+	an kXR_open request, telling the client that the actual response
+	will be provided asynchronously at some point in the future.</span></font></font></font></p>
+	<h4 class="western">NFS service</h4>
+	<h5 class="western">NFS door improvements</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	NFS door and mover now shows correct units, nanoseconds (ns), when
+	showing performance statistics for the different NFS operations.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	database query used to gather information for </font></font></span></font><font color="#656974"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>df</font></font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
+	on an NFS mount has been improved. However, this remains an
+	expensive operation.</span></font></font></span></font></p>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">nfs4j
+	has been updated, which adds new improvements such as:</span></font></font></font></p>
+	<ul>
+		<li/>
+<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Support
+		for the</span></font></font></span></font><span style="text-decoration: none">
+		</span><code><span style="text-decoration: none">all_root</span></code><span style="text-decoration: none">
+		</span><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">export
+		option. This treats all requests from the specified client machines
+		as having come from the root user. Created files and directories
+		have the same ownership as the parent directory.</span></font></font></span></font></p>
+		<li/>
+<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">We
+		ensure that file attributes (e.g., file size) are always
+		up-to-date. Previously, zero file size was reported for a short
+		period after closing a file written through NFS.</span></font></font></font></p>
+		<li/>
+<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Some
+		performance boosts when checking filenames.</span></font></font></font></p>
+		<li/>
+<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Make
+		deletes through NFS v3 faster.</span></font></font></font></p>
+	</ul>
+	<h5 class="western"><a name="nfsdoorsusenfstoaccesspooldata"></a>NFS
+	doors use NFS to access pool data</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">An
+	NFS door can act as a data-proxy between the NFS client and the
+	pools. In previous releases, the NFS door internally used the DCAP
+	protocol between the door and pools. Starting with this release, NFS
+	doors use the NFS 4 protocol instead. The use of NFS provides more
+	robust proxy support in case of network failures.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">As
+	part of this change, the lifetime of NFS movers has changed.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Additionally,
+	NFS has seen many performance improvements in this release.</span></font></font></font></p>
+	<h5 class="western"><a name="newnfsexportoptions"></a>New NFS export
+	options</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
+	a </span></font></font></font><code>nopnfs</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">export
+	option to doors to force the use of proxy mode.</span></font></font></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Added
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anonuid</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>anongid</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">to
+	map all accesses to a particular UID and GID, e.g. </span></font></font></font><code>/data
+	hostA(rw,all_squash,anonuid=17,anongid=18)</code>.</p>
+	<h5 class="western">New admin commands for NFS service</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Previous
+	versions showed information about all transfers, pools and clients
+	as part of its info output. This tended to clutter the output and
+	also caused a lot of unnecessary information to be collected by the
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>info</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">With
+	this release, NFS doors no longer show this information in the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>info</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">output.
+	Instead that information can be queried using several new admin
+	commands:</span></font></font></font></p>
+	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show clients [</font></font></font></code><font color="#656974"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;host&gt;</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>]  # show active NFSv4 clients</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show pools [</font></font></font></code><font color="#656974"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>&lt;pool&gt;</font></font></font></code><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>]  # show pools to pNFS device mapping</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show proxyio # show proxy-io transfers</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>show transfers # show active transfers</span></font></font></font></code></pre><h5 class="western">
+	New thread pool settings for NFS service</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	NFS service provides the following new settings for controlling the
+	message thread pool size:</span></font></font></font></p>
+	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>nfs.cell.limits.message.threads.max=8</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>nfs.cell.limits.message.queue.max=1000</span></font></font></font></code></pre><h4 class="western">
+	Further Door Changes</h4>
+	<h5 class="western">More uniform access logs</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Most
+	doors in dCache support generating a so called access log that
+	records any interaction with clients talking to the doors. The logs
+	share many similarities, but used slightly different formatting and
+	attribute nasafmes for the same concepts. This has now been cleaned
+	up. If you developed parsers for the access logs, you most likley
+	have to update these.</span></font></font></font></p>
+	<h5 class="western">Log FTS-specific information</h5>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">FTS,
+	since v3.2.34, will send the Job-ID, File-ID and retry-count to
+	dCache. Here is an example of this information:
+	</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">How
+	FTS provides this information varies depending on the protocol. For
+	SRM and WebDAV, a special HTTP header is used; for FTP the
+	information is part of the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>CLIENTINFO</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command.
+	In all cases, the information is available in the access log
+	(</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>&lt;domain&gt;.access</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">file).</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	following shows FTS sending an SRM </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>prepareToPut</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command:</span></font></font></font></p>
+	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>level=INFO ts=2015-06-15T09:13:18.035+0200</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>event=org.dcache.srm.request [...] request.method=srmPrepareToPut</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>[..] request.token=-2147481808 status.code=SRM_SUCCESS</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>client-info=job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>user-agent=&quot;fts_url_copy/3.2.34 gfal2/2.10.0 srm-ifce/1.23.1</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>gSOAP/2.7&quot;</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	following shows the same information in an FTP session:</span></font></font></font></p>
+	<pre><span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>level=INFO ts=2015-06-15T09:13:19.769+0200</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>event=org.dcache.ftp.response</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>session=door:GFTP-prometheus-AAUYiTEsOCg command=&quot;ENC{SITE</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>CLIENTINFO scheme=gsiftp;appname=\&quot;fts_url_copy\&quot;;appver=\&quot;3.2.34</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>(gfal2</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>2.10.0)\&quot;;job-id=bb62f96e-23da-48c1-bd6f-e0737588733b;file-id=996117;retry=0}&quot;</span></font></font></font></code>
+<span style="display: inline-block; border: none; padding: 0in"><font color="#000000"><font face="Courier New, monospace"><font size="2" style="font-size: 10pt"><code>reply=&quot;ENC{250 OK}&quot;</span></font></font></font></code></pre><p style="margin-top: 0.1in; margin-bottom: 0.08in">
+	<span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	FTP session identifier (</font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>door:GFTP-prometheus-AAUYiTEsOCg</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">in
+	above example) allows discovery of all commands and corresponding
+	responses for this attempt to upload a file.</span></font></font></font></p>
+	<p style="margin-top: 0.1in; margin-bottom: 0.08in"><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>The
+	inclusion of this information allows correlation of dCache activity
+	against FTS activity, which may prove useful when diagnosing
+	problems.</span></font></font></font></code></p>
+	<h5 class="western">New threading model for HTTP and xrootd movers</h5>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">The
+	threading model of HTTP and xrootd movers has changed due to an
+	upgrade to the Netty 4 I/O framework. Socket I/O and disk I/O are
+	now served by the same threads. The </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.disk-threads</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">property
+	is deprecated and has been replaced by </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.threads</font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">.
+	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.socket-threads</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">is
+	marked as forbidden, while </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.memory-per-connection</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and
+	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font size="2" style="font-size: 10pt"><code>pool.mover.http.memory</font></span></font></code><span style="text-decoration: none"><font color="#656974">
+	</span></font><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">are
+	marked as obsolete.</span></font></font></span></font></p>
+	<p><span style="display: inline-block; border: none; padding: 0in"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Xrootd
+	doors are build on the same Netty I/O frame works as the HTTP and
+	xrootd movers. The upgrade to Netty 4 has caused the
+	</font></font></span></font><font color="#333333"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>xrootd.max-total-memory-size</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	and </font></font></span></font><font color="#333333"><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>xrootd.max-channel-memory-size</font></font></span></font></code><span style="text-decoration: none"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
+	to be obsolete.</span></font></font></span></font></p>
+	<h5 class="western">On the fly checksum calculation for NFS and
+	xrootd</h5>
+	<p style="text-decoration: none"><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Both
+	NFS and xrootd uploads now support calculating checksums during
+	upload when enabled in the pool’s checksum policy. This avoids the
+	long pause at the end of the upload that is usually caused by
+	calculating the checksum after the transfer.</span></font></font></font></p>
 	<h1 class="western">Databases</h1>
 	<h2 class="western">Schema Management</h2>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Except
 	for the </span></font></font></font><code>srm</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">and</span></font></font></font>
-	<code>replica</code><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	services, all databases in dCache are managed through the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><em>liquibase</font></font></font></em><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	schema management library. This now also includes the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">
-	service. The SQL scripts for creating the Chimera schema by hand are
-	no longer shipped with dCache.</span></font></font></font></p>
+	<code>replica</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">services,
+	all databases in dCache are managed through the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><em>liquibase</font></font></font></em><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">schema
+	management library. This now also includes the </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>spacemanager</font></font></font></code><font color="#656974">
+	</font><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">service.
+	The SQL scripts for creating the Chimera schema by hand are no
+	longer shipped with dCache.</span></font></font></font></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">Schema
 	changes are automatically applied the first time a service using the
 	schema is started. Such changes may also be applied manually before
@@ -2779,31 +2814,39 @@ Marc
 	even more hands-on schema management, the </span></font></font></font><code>dcache
 	database showUpdateSQL</code> <span style="display: inline-block; border: none; padding: 0in"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><font color="#656974">command
 	was added. It outputs the SQL that would be executed if </font></font></font><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>dcache
-	</span></font></font></font></code><code>database update</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	was executed. The emitted SQL may be applied manually to the
-	database, thereby updating the schema.</span></font></font></font></code></p>
+	</span></font></font></font></code><code>database update</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>was
+	executed. The emitted SQL may be applied manually to the database,
+	thereby updating the schema.</span></font></font></font></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>Before
 	downgrading dCache, it is essential that schema changes are rolled
-	back to the earlier version. This needs to be done </font></font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><i><b><code>before</b></i></font></font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	installing the earlier version of dCache. Schema changes can be
-	rolled back using the </span></font></font></font></code><code>dcache
-	database rollbackToDate</code> <span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>command.
+	back to the earlier version. This needs to be done </font></font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><i><b><code>before</b></i></font></font></font></code><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>installing
+	the earlier version of dCache. Schema changes can be rolled back
+	using the </span></font></font></font></code><code>dcache database
+	rollbackToDate</code> <span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>command.
 	It is important to remember the date the schema changes where
 	applied in the first place so that it can be rolled back to the
 	version prior to the upgrade.</span></font></font></font></code></p>
 	<p><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>NOTE
-	The </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	service does not automatically apply schema changes to Chimera -
-	only the </font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	service does that. </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	will however check whether the Chimera schema is current and refuse
-	to start if not. One consequence of this is that if </span></font></font></font></code><code>nfs</code>
+	The </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>service
+	does not automatically apply schema changes to Chimera - only the
+	</font></font></font></code><font color="#333333"><font size="2" style="font-size: 10pt"><code>pnfsmanager</font></font></code><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>service
+	does that. </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>will
+	however check whether the Chimera schema is current and refuse to
+	start if not. One consequence of this is that if </span></font></font></font></code><code>nfs</code>
 	<span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>and</span></font></font></font></code>
-	<code>pnfsmanager</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	run in the same domain, either </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	must be placed after </span></font></font></font></code><code>pnfsmanager</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>
-	in the layout file or the changes must be applied manually using
-	</span></font></font></font></code><code>dcache database update</code>.</p>
+	<code>pnfsmanager</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>run
+	in the same domain, either </span></font></font></font></code><code>nfs</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>must
+	be placed after </span></font></font></font></code><code>pnfsmanager</code><span style="display: inline-block; border: none; padding: 0in"><font color="#656974"><code>
+	</font></code><font color="#656974"><font face="Roboto, Helvetica, sans-serif"><font size="2" style="font-size: 10pt"><code>in
+	the layout file or the changes must be applied manually using </span></font></font></font></code><code>dcache
+	database update</code>.</p>
 	<h2 class="western">Schema Changes</h2>
 	<h3 class="western"><a name="New defaults for database names and owners|outline"></a>
 	New defaults for database names and owners</h3>
